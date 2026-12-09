@@ -26,10 +26,9 @@ msgstr "L'attività è obbligatoria"
 #. TRANS: %1$s is the activity ID
 #: ../lib/GaletteActivities/Entity/Subscription.php:119
 #: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:57
-#, fuzzy, php-format
-#| msgid "Remove activity %1$s"
+#, php-format
 msgid "No activity #%1$s."
-msgstr "Rimuovere l'attività %1$s"
+msgstr ""
 
 #: ../lib/GaletteActivities/Entity/Subscription.php:141
 msgid "Amount must be a number."
@@ -120,10 +119,8 @@ msgid "Name is mandatory"
 msgstr "Il nome è obbligatorio"
 
 #: ../lib/GaletteActivities/Entity/Activity.php:99
-#, fuzzy
-#| msgid "Type is too long"
 msgid "Name is too long"
-msgstr "Il tipo è troppo lungo"
+msgstr ""
 
 #: ../lib/GaletteActivities/Entity/Activity.php:106
 msgid "Type is too long"
@@ -170,10 +167,9 @@ msgstr "Gruppo"
 
 #. TRANS: %1$s is the subscription ID
 #: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:60
-#, fuzzy, php-format
-#| msgid "New subscription for %1$s"
+#, php-format
 msgid "No subscription #%1$s."
-msgstr "Nuova iscrizione per %1$s"
+msgstr ""
 
 #: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:131
 msgid "Subscriptions management"

@@ -164,10 +164,9 @@ msgstr ""
 
 #. TRANS: %1$s is the subscription ID
 #: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:60
-#, fuzzy, php-format
-#| msgid "Subscription"
+#, php-format
 msgid "No subscription #%1$s."
-msgstr "Subscripció"
+msgstr ""
 
 #: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:131
 msgid "Subscriptions management"
@@ -272,10 +271,8 @@ msgid "Paid"
 msgstr ""
 
 #: ../templates/default/subscriptions.html.twig:78
-#, fuzzy
-#| msgid "Activities"
 msgid "All activities"
-msgstr "Activitats"
+msgstr ""
 
 #: ../templates/default/subscriptions.html.twig:89
 msgid "Search or pick a member"

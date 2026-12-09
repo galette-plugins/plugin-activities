@@ -119,10 +119,8 @@ msgid "Name is mandatory"
 msgstr ""
 
 #: ../lib/GaletteActivities/Entity/Activity.php:99
-#, fuzzy
-#| msgid "Type is too long"
 msgid "Name is too long"
-msgstr "வகை மிக நீளமானது"
+msgstr ""
 
 #: ../lib/GaletteActivities/Entity/Activity.php:106
 msgid "Type is too long"
@@ -169,9 +167,9 @@ msgstr "குழு"
 
 #. TRANS: %1$s is the subscription ID
 #: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:60
-#, fuzzy, php-format
+#, php-format
 msgid "No subscription #%1$s."
-msgstr "%உறுப்பினர் பெயருக்கான புதிய சந்தா"
+msgstr ""
 
 #: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:131
 msgid "Subscriptions management"
@@ -245,9 +243,9 @@ msgstr "சந்தாக்கள்"
 
 #. TRANS: %1$s is the member name
 #: ../lib/GaletteActivities/PluginGaletteActivities.php:102
-#, fuzzy, php-format
+#, php-format
 msgid "New subscription for %1$s"
-msgstr "%உறுப்பினர் பெயருக்கான புதிய சந்தா"
+msgstr ""
 
 #: ../templates/default/subscriptions.html.twig:19
 #, php-format
