@@ -16,7 +16,7 @@ l'Aphyllanthe](https://www.aphyllanthe.fr/). It provides:
 * [Get latest Activities
   plugin!](https://github.com/galette-plugins/plugin-activities/releases/latest)
 * [Get Activities plugin nightly
-  build!](https://github.com/galette-plugins/plugin-activities/releases/tag/nightly)
+  build!](https://galette.eu/download/plugins/galette-plugin-activities-dev.tar.bz2)
 
 பதிவிறக்கம் செய்யப்பட்ட காப்பகத்தைக் கேலட் `செருகுநிரல்கள்` கோப்பகத்தில்
 பிரித்தெடுக்கவும். எடுத்துக்காட்டாக, லினக்சின் கீழ் (`{url}` மற்றும் `{version}`

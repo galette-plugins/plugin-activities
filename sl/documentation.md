@@ -16,7 +16,7 @@ Najprej prenesite vtičnik:
 * [Pridobite najnovejši vtičnik za
   dejavnosti!](https://github.com/galette-plugins/plugin-activities/releases/latest)
 * [Pridobite nočno gradnjo vtičnika za
-  dejavnosti!](https://github.com/galette-plugins/plugin-activities/releases/tag/nightly)
+  dejavnosti!](https://galette.eu/download/plugins/galette-plugin-activities-dev.tar.bz2)
 
 Razširite prenesen arhiv v imenik Galette `plugins`. Na primer v Linuxu
 (zamenjajte `{url}` in `{version}` s pravilnimi vrednostmi):
