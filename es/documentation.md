@@ -16,7 +16,7 @@ Antes que todo, descargue el complemento:
 * [Get latest Activities
   plugin!](https://github.com/galette-plugins/plugin-activities/releases/latest)
 * [Get Activities plugin nightly
-  build!](https://github.com/galette-plugins/plugin-activities/releases/tag/nightly)
+  build!](https://galette.eu/download/plugins/galette-plugin-activities-dev.tar.bz2)
 
 Extraer el archivo descargado en el directorio de Galette `plugins`. Por
 ejemplo, bajo linux (reemplazar `{url}` y `{version}` con valores correctos):

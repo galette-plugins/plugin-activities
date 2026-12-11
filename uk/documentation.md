@@ -16,7 +16,7 @@ l'Aphyllanthe](https://www.aphyllanthe.fr/). Він забезпечує:
 * [Get latest Activities
   plugin!](https://github.com/galette-plugins/plugin-activities/releases/latest)
 * [Get Activities plugin nightly
-  build!](https://github.com/galette-plugins/plugin-activities/releases/tag/nightly)
+  build!](https://galette.eu/download/plugins/galette-plugin-activities-dev.tar.bz2)
 
 Розпакуйте завантажений архів у каталог Galette `plugins`. Наприклад, під Linux
 (замінивши `{url}` і `{version}` на правильні значення):
