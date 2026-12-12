@@ -132,7 +132,7 @@ class Subscriptions extends GaletteTestCase
         ]);
 
         //default order is on end date
-        $filters = new SubscriptionsList();
+        $filters = new SubscriptionsList($this->preferences);
         $this->assertSame([$paid_two, $not_paid, $paid_one], $this->getListIds($filters));
 
         //paid ones first
@@ -141,7 +141,7 @@ class Subscriptions extends GaletteTestCase
         $this->assertCount(3, $ids);
         $this->assertSame($not_paid, $ids[2]);
 
-        $filters = new SubscriptionsList();
+        $filters = new SubscriptionsList($this->preferences);
         $filters->paid_filter = \GaletteActivities\Repository\Subscriptions::FILTER_PAID;
         $this->assertSame([$paid_two, $paid_one], $this->getListIds($filters));
         $subscriptions = new \GaletteActivities\Repository\Subscriptions(
@@ -187,7 +187,7 @@ class Subscriptions extends GaletteTestCase
         ]);
 
         //no filter, latest end date first
-        $filters = new SubscriptionsList();
+        $filters = new SubscriptionsList($this->preferences);
         $this->assertSame([$third, $second, $first], $this->getListIds($filters));
 
         $filters->activity_filter = $climbing;
@@ -202,31 +202,31 @@ class Subscriptions extends GaletteTestCase
         $subscriptions->getList();
         $this->assertSame(2, $subscriptions->getCount());
 
-        $filters = new SubscriptionsList();
+        $filters = new SubscriptionsList($this->preferences);
         $filters->member_filter = $member_one;
         $this->assertSame([$third, $first], $this->getListIds($filters));
 
-        $filters = new SubscriptionsList();
+        $filters = new SubscriptionsList($this->preferences);
         $filters->payment_type_filter = \Galette\Entity\PaymentType::CASH;
         $this->assertSame([$first], $this->getListIds($filters));
 
-        $filters = new SubscriptionsList();
+        $filters = new SubscriptionsList($this->preferences);
         $filters->date_field = SubscriptionsList::DATE_SUBSCRIPTION;
         $filters->start_date_filter = '2026-02-01';
         $this->assertSame([$third, $second], $this->getListIds($filters));
 
-        $filters = new SubscriptionsList();
+        $filters = new SubscriptionsList($this->preferences);
         $filters->date_field = SubscriptionsList::DATE_END;
         $filters->end_date_filter = '2026-12-31';
         $this->assertSame([$second, $first], $this->getListIds($filters));
 
-        $filters = new SubscriptionsList();
+        $filters = new SubscriptionsList($this->preferences);
         $filters->date_field = SubscriptionsList::DATE_CREATION;
         $filters->start_date_filter = '2026-02-01';
         $filters->end_date_filter = '2026-03-01';
         $this->assertSame([$second], $this->getListIds($filters));
 
-        $filters = new SubscriptionsList();
+        $filters = new SubscriptionsList($this->preferences);
         $filters->selected = [$first, $third];
         $this->assertSame([$third, $first], $this->getListIds($filters));
 
@@ -267,7 +267,7 @@ class Subscriptions extends GaletteTestCase
         ];
         foreach ($expected as $orderby => $ids) {
             //default direction is descending
-            $filters = new SubscriptionsList();
+            $filters = new SubscriptionsList($this->preferences);
             $filters->orderby = $orderby;
             $filters->setDirection(\Galette\Enums\SQLOrder::DESC);
             $this->assertSame($ids, $this->getListIds($filters), 'order ' . $orderby);

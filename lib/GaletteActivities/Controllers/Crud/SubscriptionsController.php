@@ -45,7 +45,7 @@ class SubscriptionsController extends AbstractController
      */
     protected function createFilters(): Pagination
     {
-        return new SubscriptionsList();
+        return new SubscriptionsList($this->preferences);
     }
 
     /**

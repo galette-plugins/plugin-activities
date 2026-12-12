@@ -26,7 +26,7 @@ class SubscriptionsList extends GaletteTestCase
      */
     public function testUnknownPropertyIsRefused(): void
     {
-        $filters = new \GaletteActivities\Filters\SubscriptionsList();
+        $filters = new \GaletteActivities\Filters\SubscriptionsList($this->preferences);
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('Unable to set property "GaletteActivities\Filters\SubscriptionsList::query"!');
         $filters->query = 'SELECT 1'; //@phpstan-ignore property.notFound (removed property)

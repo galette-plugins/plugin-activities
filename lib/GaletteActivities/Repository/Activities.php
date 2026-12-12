@@ -56,7 +56,7 @@ class Activities extends AbstractRepository
             history: $history,
             preferences: $preferences,
             entity: 'Entity\Activity',
-            filters: $filters ?? new ActivitiesList()
+            filters: $filters ?? new ActivitiesList($preferences)
         );
     }
 
