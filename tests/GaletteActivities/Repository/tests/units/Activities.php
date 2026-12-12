@@ -68,7 +68,7 @@ class Activities extends GaletteTestCase
         $this->insertActivity('Hiking', id_group: null, data: ['creation_date' => '2026-02-01']);
 
         //newest first
-        $filters = new ActivitiesList();
+        $filters = new ActivitiesList($this->preferences);
         $this->assertSame(['Diving', 'Hiking', 'Climbing'], $this->getListNames($filters));
 
         $filters->orderby = \GaletteActivities\Repository\Activities::ORDERBY_NAME;

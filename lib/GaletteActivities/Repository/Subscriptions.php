@@ -70,7 +70,7 @@ class Subscriptions extends AbstractRepository
             history: $history,
             preferences: $preferences,
             entity: 'Entity\Subscription',
-            filters: $filters ?? new SubscriptionsList()
+            filters: $filters ?? new SubscriptionsList($preferences)
         );
     }
 
