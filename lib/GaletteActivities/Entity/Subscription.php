@@ -13,6 +13,7 @@ namespace GaletteActivities\Entity;
 use ArrayObject;
 use Galette\Core\Db;
 use Galette\Core\History;
+use Galette\Core\ObjectFactory;
 use Galette\Entity\Adherent;
 use Galette\Entity\Group;
 use Galette\Entity\PaymentType;
@@ -56,11 +57,17 @@ class Subscription
      *
      * @param Db                                  $zdb     Database instance
      * @param History                             $history History instance
+     * @param ObjectFactory                       $factory Object factory
      * @param null|int|ArrayObject<string, mixed> $args    Either a ResultSet row or its id for to load
      *                                                     a specific subscription, or null to just
      *                                                     instanciate object
      */
-    public function __construct(private Db $zdb, private History $history, int|ArrayObject|null $args = null)
+    public function __construct(
+        private readonly Db $zdb,
+        private readonly History $history,
+        private readonly ObjectFactory $factory,
+        int|ArrayObject|null $args = null
+    )
     {
         $this->setFields();
 
@@ -107,7 +114,7 @@ class Subscription
             $this->errors[] = _T('Activity is mandatory', 'activities');
         } else {
             try {
-                $this->useActivity(new Activity($this->zdb, $this->history, (int)$values['activity']));
+                $this->useActivity($this->factory->make(Activity::class, ['args' => (int)$values['activity']]));
             } catch (NotFoundException) {
                 $this->errors[] = sprintf(
                     //TRANS: %1$s is the activity ID
@@ -341,7 +348,7 @@ class Subscription
             return null;
         }
         if ($this->activity?->getId() !== $this->id_activity) {
-            $this->activity = new Activity($this->zdb, $this->history, $this->id_activity);
+            $this->activity = $this->factory->make(Activity::class, ['args' => $this->id_activity]);
         }
         return $this->activity;
     }
@@ -383,7 +390,7 @@ class Subscription
             return null;
         }
         if ($this->member?->id !== $this->id_member) {
-            $this->member = new Adherent($this->zdb, $this->id_member, deps: false);
+            $this->member = $this->factory->make(Adherent::class, ['args' => $this->id_member, 'deps' => false]);
         }
         return $this->member;
     }

@@ -13,6 +13,7 @@ namespace GaletteActivities\Entity;
 use ArrayObject;
 use Galette\Core\Db;
 use Galette\Core\History;
+use Galette\Core\ObjectFactory;
 use Analog\Analog;
 use Galette\Entity\Group;
 use Galette\Helpers\EntityHelper;
@@ -47,11 +48,17 @@ class Activity
      *
      * @param Db                                  $zdb     Database instance
      * @param History                             $history History instance
+     * @param ObjectFactory                       $factory Object factory
      * @param null|int|ArrayObject<string, mixed> $args    Either a ResultSet row or its id for to load
      *                                                     a specific activity, or null to just
      *                                                     instanciate object
      */
-    public function __construct(private Db $zdb, private History $history, int|ArrayObject|null $args = null)
+    public function __construct(
+        private readonly Db $zdb,
+        private readonly History $history,
+        private readonly ObjectFactory $factory,
+        int|ArrayObject|null $args = null
+    )
     {
         $this->setFields();
 
@@ -268,7 +275,7 @@ class Activity
             return null;
         }
         if ($this->group?->getId() !== $this->id_group) {
-            $this->group = new Group($this->id_group);
+            $this->group = $this->factory->make(Group::class, ['args' => $this->id_group]);
         }
         return $this->group;
     }

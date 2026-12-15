@@ -371,7 +371,7 @@ class SubscriptionsController extends GaletteRoutingTestCase
         $this->expectNoLogEntry();
         $this->expectFlashData(['success_detected' => ['Subscription has been modified.']]);
 
-        $subscription = new \GaletteActivities\Entity\Subscription($this->zdb, $this->history, $id);
+        $subscription = $this->container->make(\GaletteActivities\Entity\Subscription::class, ['args' => $id]);
         $this->assertSame('Changed comment', $subscription->getComment());
         $this->assertSame(7.0, $subscription->getAmount());
         $this->assertTrue($subscription->isPaid());

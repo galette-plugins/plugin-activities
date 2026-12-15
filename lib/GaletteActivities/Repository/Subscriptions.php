@@ -14,6 +14,7 @@ use Analog\Analog;
 use Galette\Core\Db;
 use Galette\Core\History;
 use Galette\Core\Login;
+use Galette\Core\ObjectFactory;
 use Galette\Core\Preferences;
 use Galette\Entity\Adherent;
 use Galette\Entity\Status;
@@ -55,6 +56,7 @@ class Subscriptions extends AbstractRepository
      * @param Login              $login       Login instance
      * @param History            $history     History instance
      * @param Preferences        $preferences Preferences instance
+     * @param ObjectFactory      $factory     Object factory
      * @param ?SubscriptionsList $filters     Filtering
      */
     public function __construct(
@@ -62,6 +64,7 @@ class Subscriptions extends AbstractRepository
         Login $login,
         History $history,
         Preferences $preferences,
+        ObjectFactory $factory,
         ?SubscriptionsList $filters = null
     ) {
         parent::__construct(
@@ -69,6 +72,7 @@ class Subscriptions extends AbstractRepository
             login: $login,
             history: $history,
             preferences: $preferences,
+            factory: $factory,
             entity: 'Entity\Subscription',
             filters: $filters ?? new SubscriptionsList($preferences)
         );
@@ -96,7 +100,7 @@ class Subscriptions extends AbstractRepository
 
             $subscriptions = [];
             foreach ($results as $row) {
-                $subscriptions[] = new Subscription($this->zdb, $this->history, $row);
+                $subscriptions[] = $this->factory->make(Subscription::class, ['args' => $row]);
             }
             $this->loadActivities($subscriptions);
             $this->loadMembers($subscriptions);
@@ -127,7 +131,7 @@ class Subscriptions extends AbstractRepository
         $select->where([Activity::PK => array_values($ids)]);
         $activities = [];
         foreach ($this->zdb->execute($select) as $row) {
-            $activities[(int)$row[Activity::PK]] = new Activity($this->zdb, $this->history, $row);
+            $activities[(int)$row[Activity::PK]] = $this->factory->make(Activity::class, ['args' => $row]);
         }
 
         foreach ($subscriptions as $subscription) {
@@ -156,7 +160,7 @@ class Subscriptions extends AbstractRepository
         )->where(['a.' . Adherent::PK => array_values($ids)]);
         $members = [];
         foreach ($this->zdb->execute($select) as $row) {
-            $members[(int)$row[Adherent::PK]] = new Adherent($this->zdb, $row, deps: false);
+            $members[(int)$row[Adherent::PK]] = $this->factory->make(Adherent::class, ['args' => $row, 'deps' => false]);
         }
 
         foreach ($subscriptions as $subscription) {

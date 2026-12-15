@@ -45,7 +45,7 @@ class Activity extends GaletteTestCase
      */
     public function testEmpty(): void
     {
-        $activity = new \GaletteActivities\Entity\Activity($this->zdb, $this->history);
+        $activity = $this->container->make(\GaletteActivities\Entity\Activity::class);
 
         $this->assertNull($activity->getId());
         $this->assertSame('', $activity->getName());
@@ -59,13 +59,8 @@ class Activity extends GaletteTestCase
      */
     public function testCrud(): void
     {
-        $activity = new \GaletteActivities\Entity\Activity($this->zdb, $this->history);
-        $activities = new \GaletteActivities\Repository\Activities(
-            zdb: $this->zdb,
-            login: $this->login,
-            history: $this->history,
-            preferences: $this->preferences
-        );
+        $activity = $this->container->make(\GaletteActivities\Entity\Activity::class);
+        $activities = $this->container->make(\GaletteActivities\Repository\Activities::class);
 
         //ensure the table is empty
         $this->assertCount(0, $activities->getList());
@@ -133,13 +128,13 @@ class Activity extends GaletteTestCase
         $this->assertSame(10.5, $activity->getPrice());
         $this->assertSame('', $activity->getComment());
 
-        $group = new \Galette\Entity\Group();
+        $group = $this->container->make(\Galette\Entity\Group::class);
         $group->setName('Test group' . $this->seed);
         $group->store();
         $data['id_group'] = $group->getId();
         $this->assertTrue($activity->check($data));
         $activity->store();
-        $activity = new \GaletteActivities\Entity\Activity($this->zdb, $this->history, $first_id);
+        $activity = $this->container->make(\GaletteActivities\Entity\Activity::class, ['args' => $first_id]);
 
         $this->assertInstanceOf(\Galette\Entity\Group::class, $activity->getGroup());
         $this->assertSame($group->getId(), $activity->getGroup()->getId());
@@ -154,7 +149,7 @@ class Activity extends GaletteTestCase
      */
     public function testLoadError(): void
     {
-        $activity = new \GaletteActivities\Entity\Activity($this->zdb, $this->history);
+        $activity = $this->container->make(\GaletteActivities\Entity\Activity::class);
         $this->expectException(\GaletteActivities\NotFoundException::class);
         $activity->load(999);
     }
@@ -167,7 +162,7 @@ class Activity extends GaletteTestCase
      */
     private function expectInvalid(array $data, array $errors): void
     {
-        $activity = new \GaletteActivities\Entity\Activity($this->zdb, $this->history);
+        $activity = $this->container->make(\GaletteActivities\Entity\Activity::class);
         $this->assertFalse($activity->check($data));
         $this->assertSame($errors, $activity->getErrors());
         $this->expectLogEntry(\Analog\Analog::ERROR, 'Error(s) checking activity before store');
@@ -180,7 +175,7 @@ class Activity extends GaletteTestCase
     {
         $this->expectInvalid(['name' => str_repeat('a', 151)], ['Name is too long']);
 
-        $activity = new \GaletteActivities\Entity\Activity($this->zdb, $this->history);
+        $activity = $this->container->make(\GaletteActivities\Entity\Activity::class);
         $this->assertTrue($activity->check(['name' => str_repeat('é', 150), 'type' => 'Éàü']));
         $activity->store();
         $activity->load((int)$activity->getId());
@@ -193,7 +188,7 @@ class Activity extends GaletteTestCase
      */
     public function testCheckPrice(): void
     {
-        $activity = new \GaletteActivities\Entity\Activity($this->zdb, $this->history);
+        $activity = $this->container->make(\GaletteActivities\Entity\Activity::class);
         $this->assertTrue($activity->check(['name' => 'Climbing', 'price' => '12,50']));
         $this->assertSame(12.5, $activity->getPrice());
 
@@ -218,7 +213,7 @@ class Activity extends GaletteTestCase
         $this->insertSubscription($climbing, $member_one->id);
         $this->insertSubscription($hiking, $member_one->id);
 
-        $activity = new \GaletteActivities\Entity\Activity($this->zdb, $this->history, $climbing);
+        $activity = $this->container->make(\GaletteActivities\Entity\Activity::class, ['args' => $climbing]);
         $this->assertSame($group->getId(), $activity->getGroup()?->getId());
         $activity->remove();
 

@@ -49,7 +49,7 @@ class Subscription extends GaletteTestCase
      */
     public function testEmpty(): void
     {
-        $subscription = new \GaletteActivities\Entity\Subscription($this->zdb, $this->history);
+        $subscription = $this->container->make(\GaletteActivities\Entity\Subscription::class);
 
         $this->assertNull($subscription->getId());
         $this->assertNull($subscription->getActivityId());
@@ -72,7 +72,7 @@ class Subscription extends GaletteTestCase
      */
     public function testErrorsBeforeCheck(): void
     {
-        $subscription = new \GaletteActivities\Entity\Subscription($this->zdb, $this->history);
+        $subscription = $this->container->make(\GaletteActivities\Entity\Subscription::class);
         $this->assertSame([], $subscription->getErrors());
     }
 
@@ -81,19 +81,14 @@ class Subscription extends GaletteTestCase
      */
     public function testCrud(): void
     {
-        $subscription = new \GaletteActivities\Entity\Subscription($this->zdb, $this->history);
-        $subscriptions = new \GaletteActivities\Repository\Activities(
-            zdb: $this->zdb,
-            login: $this->login,
-            history: $this->history,
-            preferences: $this->preferences
-        );
+        $subscription = $this->container->make(\GaletteActivities\Entity\Subscription::class);
+        $subscriptions = $this->container->make(\GaletteActivities\Repository\Activities::class);
 
         //ensure the table is empty
         $this->assertCount(0, $subscriptions->getList());
 
         //bootstrap data
-        $activity = new \GaletteActivities\Entity\Activity($this->zdb, $this->history);
+        $activity = $this->container->make(\GaletteActivities\Entity\Activity::class);
         $data = [
             'name' => 'Activity for subscriptions',
             'comment' => 'Comment ' . $this->seed,
@@ -102,11 +97,11 @@ class Subscription extends GaletteTestCase
         $this->assertTrue($activity->check($data));
         $activity->store();
 
-        $group = new \Galette\Entity\Group();
+        $group = $this->container->make(\Galette\Entity\Group::class);
         $group->setName('Subscribed group');
         $group->store();
 
-        $gactivity = new \GaletteActivities\Entity\Activity($this->zdb, $this->history);
+        $gactivity = $this->container->make(\GaletteActivities\Entity\Activity::class);
         $data = [
             'name' => 'Activity with a group',
             'comment' => 'Comment for group/activity ' . $this->seed,
@@ -220,7 +215,7 @@ class Subscription extends GaletteTestCase
         $this->assertSame($member_one->id, $subscription->getMember()->id);
 
         //reload
-        $subscription = new \GaletteActivities\Entity\Subscription($this->zdb, $this->history, $subscription_id);
+        $subscription = $this->container->make(\GaletteActivities\Entity\Subscription::class, ['args' => $subscription_id]);
         $data += [
             'paid' => 0,
             'payment_amount' => 21.0,
@@ -239,10 +234,10 @@ class Subscription extends GaletteTestCase
 
         //remove subscription
         $subscription->remove();
-        $this->assertNotFound(fn() => (new \GaletteActivities\Entity\Subscription($this->zdb, $this->history))->load($subscription_id));
+        $this->assertNotFound(fn() => $this->container->make(\GaletteActivities\Entity\Subscription::class)->load($subscription_id));
 
         //create a subscription with a group
-        $subscription = new \GaletteActivities\Entity\Subscription($this->zdb, $this->history);
+        $subscription = $this->container->make(\GaletteActivities\Entity\Subscription::class);
         $data = [
             'activity' => $gactivity_id,
             'member' => $member_one->id,
@@ -259,7 +254,7 @@ class Subscription extends GaletteTestCase
         $this->assertCount(1, $groups);
 
         //no duplicate on subscriptions
-        $subscription = new \GaletteActivities\Entity\Subscription($this->zdb, $this->history);
+        $subscription = $this->container->make(\GaletteActivities\Entity\Subscription::class);
         $data = [
             'activity' => $gactivity_id,
             'member' => $member_one->id,
@@ -285,7 +280,7 @@ class Subscription extends GaletteTestCase
      */
     public function testLoadError(): void
     {
-        $subscription = new \GaletteActivities\Entity\Subscription($this->zdb, $this->history);
+        $subscription = $this->container->make(\GaletteActivities\Entity\Subscription::class);
         $this->expectException(\GaletteActivities\NotFoundException::class);
         $subscription->load(999);
     }
@@ -302,7 +297,7 @@ class Subscription extends GaletteTestCase
         int $member,
         ?\GaletteActivities\Entity\Subscription $subscription = null
     ): \GaletteActivities\Entity\Subscription {
-        $subscription ??= new \GaletteActivities\Entity\Subscription($this->zdb, $this->history);
+        $subscription ??= $this->container->make(\GaletteActivities\Entity\Subscription::class);
         $this->assertTrue($subscription->check([
             'activity' => $activity,
             'member' => $member,
@@ -337,7 +332,7 @@ class Subscription extends GaletteTestCase
         $this->insertSubscription($activity, $member_one->id);
 
         $this->zdb->connection->beginTransaction();
-        $subscription = new \GaletteActivities\Entity\Subscription($this->zdb, $this->history);
+        $subscription = $this->container->make(\GaletteActivities\Entity\Subscription::class);
         $this->assertFalse($subscription->check([
             'activity' => $activity,
             'member' => $member_one->id,
@@ -368,7 +363,7 @@ class Subscription extends GaletteTestCase
         $this->assertTrue($this->isInGroup($climbing_group->getId(), $member_one->id));
         $this->assertFalse($this->isInGroup($hiking_group->getId(), $member_one->id));
 
-        $subscription = new \GaletteActivities\Entity\Subscription($this->zdb, $this->history, (int)$subscription->getId());
+        $subscription = $this->container->make(\GaletteActivities\Entity\Subscription::class, ['args' => (int)$subscription->getId()]);
         $this->storeSubscription($hiking, $member_one->id, $subscription);
         $this->assertTrue($this->isInGroup($hiking_group->getId(), $member_one->id));
         $this->assertTrue($this->isInGroup($climbing_group->getId(), $member_one->id));
@@ -376,7 +371,7 @@ class Subscription extends GaletteTestCase
 
         //storing again without changing activity does not join the group again
         $this->zdb->execute($this->zdb->delete(\Galette\Entity\Group::GROUPSUSERS_TABLE));
-        $subscription = new \GaletteActivities\Entity\Subscription($this->zdb, $this->history, (int)$subscription->getId());
+        $subscription = $this->container->make(\GaletteActivities\Entity\Subscription::class, ['args' => (int)$subscription->getId()]);
         $this->storeSubscription($hiking, $member_one->id, $subscription);
         $this->assertFalse($this->isInGroup($hiking_group->getId(), $member_one->id));
         $this->assertSame(1, $this->countSubscriptions($hiking));
@@ -390,7 +385,7 @@ class Subscription extends GaletteTestCase
      */
     private function expectInvalid(array $data, array $errors): void
     {
-        $subscription = new \GaletteActivities\Entity\Subscription($this->zdb, $this->history);
+        $subscription = $this->container->make(\GaletteActivities\Entity\Subscription::class);
         $this->assertFalse($subscription->check($data + [
             'subscription_date' => date('Y-m-d'),
             'end_date' => date('Y-m-d', strtotime('+1 year')),
@@ -430,7 +425,7 @@ class Subscription extends GaletteTestCase
         );
 
         //same day is fine
-        $subscription = new \GaletteActivities\Entity\Subscription($this->zdb, $this->history);
+        $subscription = $this->container->make(\GaletteActivities\Entity\Subscription::class);
         $this->assertTrue($subscription->check([
             'activity' => $activity,
             'member' => $member_one->id,
@@ -455,7 +450,7 @@ class Subscription extends GaletteTestCase
             'save' => '1',
         ];
 
-        $subscription = new \GaletteActivities\Entity\Subscription($this->zdb, $this->history);
+        $subscription = $this->container->make(\GaletteActivities\Entity\Subscription::class);
         $this->assertTrue($subscription->check($data + ['payment_amount' => '12,50']));
         $this->assertSame(12.5, $subscription->getAmount());
 
@@ -467,11 +462,11 @@ class Subscription extends GaletteTestCase
         $this->assertSame(10.0, $subscription->getAmount());
         $subscription->store();
 
-        $subscription = new \GaletteActivities\Entity\Subscription($this->zdb, $this->history, (int)$subscription->getId());
+        $subscription = $this->container->make(\GaletteActivities\Entity\Subscription::class, ['args' => (int)$subscription->getId()]);
         $this->assertTrue($subscription->check($data + ['payment_amount' => '']));
         $this->assertNull($subscription->getAmount());
         $subscription->store();
-        $subscription = new \GaletteActivities\Entity\Subscription($this->zdb, $this->history, (int)$subscription->getId());
+        $subscription = $this->container->make(\GaletteActivities\Entity\Subscription::class, ['args' => (int)$subscription->getId()]);
         $this->assertNull($subscription->getAmount());
 
         $this->expectInvalid($data + ['payment_amount' => 'twelve'], ['Amount must be a number.']);
