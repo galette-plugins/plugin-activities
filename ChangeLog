@@ -1,3 +1,7 @@
+* Unreleased - 1.3.0
+- Galette 1.4 compatible
+- Permissions to see, edit and remove activities and subscriptions, given to staff members
+
 * 2026-11-10 - 1.2.1
 - Display groups full names in groups dropdown
 - New Croatian translation, update other languages
