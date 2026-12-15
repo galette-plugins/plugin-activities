@@ -232,7 +232,7 @@ class SubscriptionsController extends AbstractController
         }
 
         //values posted before an error, or to reload the form
-        $values = $this->getPostedValues($subscription->getId());
+        $values = $this->pullFormValues($this->getFormName($subscription->getId()));
         if ($values !== null) {
             $subscription->check($values);
         }
@@ -318,7 +318,7 @@ class SubscriptionsController extends AbstractController
 
         //form posted to be reloaded, with values of the chosen activity
         if (!isset($post['save'])) {
-            $this->keepPostedValues($subscription->getId(), $post);
+            $this->keepFormValues($this->getFormName($subscription->getId()), $post);
             return $this->redirect(
                 response: $response,
                 redirect_url: $this->getFormUrl($subscription),
@@ -348,7 +348,7 @@ class SubscriptionsController extends AbstractController
             $this->storeFilters($filters);
             $redirect_url = $this->routeparser->urlFor('activities_subscriptions');
         } else {
-            $this->keepPostedValues($subscription->getId(), $post);
+            $this->keepFormValues($this->getFormName($subscription->getId()), $post);
             $redirect_url = $this->getFormUrl($subscription);
         }
 

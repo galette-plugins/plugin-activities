@@ -252,12 +252,13 @@ class ActivitiesController extends GaletteRoutingTestCase
         $this->assertSame('', $this->container->make(\GaletteActivities\Entity\Activity::class, ['args' => $id])->getType());
 
         //form is displayed again from session, which keeps posted values, not the entity and its database connection
-        $this->assertNotNull($this->session->plugin_activities_activity);
-        $this->assertStringNotContainsString(\Galette\Core\Db::class, serialize($this->session->plugin_activities_activity));
+        $form = 'form_values_activities_activity_' . $id;
+        $this->assertNotNull($this->session->$form);
+        $this->assertStringNotContainsString(\Galette\Core\Db::class, serialize($this->session->$form));
         $test_response = $this->app->handle($this->createRequest('activities_activity_edit', ['id' => (string)$id]));
         $this->assertSame(200, $test_response->getStatusCode());
         $this->assertStringContainsString('value="Bouldering"', (string)$test_response->getBody());
-        $this->assertFalse(isset($this->session->plugin_activities_activity));
+        $this->assertFalse(isset($this->session->$form));
         //posted values are checked again
         $this->expectLogEntry(\Analog\Analog::ERROR, 'Type is too long');
         $this->expectNoLogEntry();

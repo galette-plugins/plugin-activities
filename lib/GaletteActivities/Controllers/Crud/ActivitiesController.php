@@ -168,7 +168,7 @@ class ActivitiesController extends AbstractController
         }
 
         //values posted before an error
-        $values = $this->getPostedValues($activity->getId());
+        $values = $this->pullFormValues($this->getFormName($activity->getId()));
         if ($values !== null) {
             $activity->check($values);
         }
@@ -240,7 +240,7 @@ class ActivitiesController extends AbstractController
         if (count($errors) === 0) {
             $redirect_url = $this->routeparser->urlFor('activities_activities');
         } else {
-            $this->keepPostedValues($activity->getId(), $post);
+            $this->keepFormValues($this->getFormName($activity->getId()), $post);
             $redirect_url = $activity->getId() !== null
                 ? $this->routeparser->urlFor('activities_activity_edit', ['id' => (string)$activity->getId()])
                 : $this->routeparser->urlFor('activities_activity_add');
