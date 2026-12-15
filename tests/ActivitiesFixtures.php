@@ -33,6 +33,20 @@ trait ActivitiesFixtures
     }
 
     /**
+     * Assert every script of a page carries the Content Security Policy nonce
+     *
+     * @param string $body Page contents
+     */
+    protected function assertScriptsHaveNonce(string $body): void
+    {
+        preg_match_all('/<script\b[^>]*>/', $body, $matches);
+        $this->assertNotEmpty($matches[0]);
+        foreach ($matches[0] as $tag) {
+            $this->assertMatchesRegularExpression('/\snonce="[^"]+"/', $tag);
+        }
+    }
+
+    /**
      * Log in given member
      *
      * @param array<string,mixed> $mdata Member data

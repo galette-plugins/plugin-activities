@@ -251,7 +251,7 @@
 
 {% block javascripts %}
     {{ parent() }}
-    <script type="text/javascript">
+    <script nonce="{{ csp_nonce() }}" type="text/javascript">
         {% include "elements/js/choose_adh.js.twig" with {"js_chosen_id": "#member_filter"} %}
     </script>
 {% endblock %}

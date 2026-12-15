@@ -249,6 +249,7 @@ class SubscriptionsController extends GaletteRoutingTestCase
         $this->assertStringContainsString('Found subscriptions total 17.50', $body);
         //removal modal
         $this->assertStringContainsString('_removeItems', $body);
+        $this->assertScriptsHaveNonce($body);
         $this->expectNoLogEntry();
     }
 
@@ -313,6 +314,7 @@ class SubscriptionsController extends GaletteRoutingTestCase
         $body = (string)$test_response->getBody();
         $this->assertStringContainsString('activities.js"', $body);
         $this->assertStringNotContainsString("$('#activity').on('change'", $body);
+        $this->assertScriptsHaveNonce($body);
         $this->expectNoLogEntry();
 
         //activity change posts the form without save
