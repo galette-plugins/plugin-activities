@@ -11,10 +11,13 @@ declare(strict_types=1);
 namespace GaletteActivities;
 
 use DI\Attribute\Inject;
+use Galette\Access\AccessControl;
+use Galette\Access\Permission;
+use Galette\Core\Authentication;
 use Galette\Core\Db;
-use Galette\Core\Login;
 use Galette\Core\Plugins\MemberActionProviderInterface;
 use Galette\Core\Plugins\MenuProviderInterface;
+use Galette\Core\Plugins\PermissionsProviderInterface;
 use Galette\Entity\Adherent;
 use Galette\Entity\Group;
 use Galette\Core\GalettePlugin;
@@ -29,13 +32,45 @@ use Laminas\Db\Metadata\Source\Factory;
  * @author Johan Cwiklinski <johan@x-tnd.be>
  */
 
-class PluginGaletteActivities extends GalettePlugin implements MenuProviderInterface, MemberActionProviderInterface
+class PluginGaletteActivities extends GalettePlugin implements MenuProviderInterface, MemberActionProviderInterface, PermissionsProviderInterface
 {
     #[Inject]
     private readonly Db $zdb; //@phpstan-ignore property.uninitializedReadonly,property.onlyRead (injected from DI)
 
     #[Inject]
-    private readonly Login $login; //@phpstan-ignore property.uninitializedReadonly,property.onlyRead (injected from DI)
+    private readonly AccessControl $accessControl; //@phpstan-ignore property.uninitializedReadonly,property.onlyRead (injected from DI)
+
+    /**
+     * Get the permissions of the plugin
+     *
+     * Activities and subscriptions lists are not restricted to groups:
+     * permissions are granted on every activity, or on none.
+     *
+     * @return array<Permission>
+     */
+    public function getPermissions(): array
+    {
+        return [
+            new Permission(
+                name: 'activities:read',
+                label: _T('See activities and subscriptions', 'activities'),
+                level: Authentication::ACCESS_STAFF,
+                group: false
+            ),
+            new Permission(
+                name: 'activities:edit',
+                label: _T('Create and edit activities and subscriptions', 'activities'),
+                level: Authentication::ACCESS_STAFF,
+                group: false
+            ),
+            new Permission(
+                name: 'activities:remove',
+                label: _T('Remove activities and subscriptions', 'activities'),
+                level: Authentication::ACCESS_STAFF,
+                group: false
+            )
+        ];
+    }
 
     /**
      * Get plugins menus
@@ -46,7 +81,7 @@ class PluginGaletteActivities extends GalettePlugin implements MenuProviderInter
     {
         $menus = [];
 
-        if ($this->login->isAdmin() || $this->login->isStaff()) {
+        if ($this->accessControl->can('activities:read')) {
             $menus['plugin_activities'] = [
                 'title' => _T("Activities", "activities"),
                 'icon' => 'calendar alternate',
@@ -91,7 +126,7 @@ class PluginGaletteActivities extends GalettePlugin implements MenuProviderInter
      */
     public function getListActions(Adherent $member): array
     {
-        if (!$this->login->isAdmin() && !$this->login->isStaff()) {
+        if (!$this->accessControl->can('activities:edit')) {
             return [];
         }
 

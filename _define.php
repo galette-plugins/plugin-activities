@@ -19,7 +19,11 @@ return new PluginDefinition(
     route: 'activities',           //routing name and translation domain
     date: '2026-11-10',            //Release date
     acls: [                        //Permissions needed
-        '/activities_.*/'           => 'staff'
+        'activities_activities'                                     => 'activities:read',
+        'activities_subscriptions'                                  => 'activities:read',
+        '/^activities_filter-(activities|subscriptions)list$/'      => 'activities:read',
+        '/^activities_(store)?(activity|subscription)_(add|edit)$/' => 'activities:edit',
+        '/^activities_(do_)?remove_(activity|subscription)$/'       => 'activities:remove'
     ],
     dbver: 1.1
 );

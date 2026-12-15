@@ -26,6 +26,7 @@
 {% endblock %}
 
 {% block infoline_actions %}
+    {% if can('activities:edit') %}
     <a
         class="ui tiny labeled icon button"
         href="{{ url_for("activities_subscription_add") }}"
@@ -33,6 +34,7 @@
         <i class="plus circle green icon" aria-hidden="true"></i>
         {{ _T('New subscription', 'activities') }}
     </a>
+    {% endif %}
 {% endblock %}
 
 {% block header %}
@@ -189,7 +191,11 @@
                     </td>
                     <td class="{{ rclass }} username_row" data-scope="row">
                         {% set bid = subscription.getId() %}
+                        {% if can('activities:edit') %}
                         <a href="{{ url_for("activities_activity_edit", {"id": subscription.getActivityId()}) }}">{{ subscription.getActivity().getName() }}</a>
+                        {% else %}
+                        {{ subscription.getActivity().getName() }}
+                        {% endif %}
                     </td>
                     <td class="{{ rclass }}" data-col-label="{{ _T("Member") }}">
                         <a href="{{ url_for("member", {"id": subscription.getMemberId()}) }}">
@@ -211,8 +217,8 @@
                     </td>
                     <td class="{{ rclass }} center actions_row collapsing">
             {% set actions = [] %}
-            {% if login.isAdmin() or login.isStaff() %}
-                {% set actions = (actions ?? [])|merge([
+            {% if can('activities:edit') %}
+                {% set actions = actions|merge([
                     {
                         'label': _T("Edit subscription", "activities"),
                         'route': {
@@ -225,8 +231,8 @@
                 ]) %}
             {% endif %}
 
-            {% if login.isAdmin() or login.isStaff() %}
-                {% set actions = (actions ?? [])|merge([
+            {% if can('activities:remove') %}
+                {% set actions = actions|merge([
                     {
                         'label': _T("Remove from database", "activities"),
                         'route': {

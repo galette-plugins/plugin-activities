@@ -97,4 +97,49 @@ class Routes extends GaletteRoutingTestCase
             }
         }
     }
+
+    /**
+     * Members are granted routes from the plugin permissions
+     */
+    public function testPermissions(): void
+    {
+        $requests = $this->getPluginRequests();
+        $this->logMember($this->dataAdherentOne());
+
+        //lists only
+        $this->grantToRole(\Galette\Access\Roles::MEMBER, 'activities:read');
+        foreach ($requests as $label => $request) {
+            try {
+                $test_response = $this->app->handle($request);
+                if (in_array($label, ['GET activities_activities', 'GET activities_subscriptions'], true)) {
+                    $this->expectOK($test_response);
+                    $body = (string)$test_response->getBody();
+                    $this->assertStringNotContainsString('/activity/add', $body);
+                    $this->assertStringNotContainsString('/subscription/add', $body);
+                    $this->assertStringNotContainsString('/activity/edit/', $body);
+                    $this->assertStringNotContainsString('/remove/', $body);
+                } elseif (str_starts_with($label, 'POST activities_filter-')) {
+                    $this->assertSame(303, $test_response->getStatusCode());
+                    $this->expectNoLogEntry();
+                } else {
+                    $this->expectAuthMiddlewareRefused($test_response);
+                }
+            } catch (\PHPUnit\Framework\AssertionFailedError $e) {
+                $this->fail($label . ': ' . $e->getMessage());
+            }
+        }
+
+        //forms, but no removal
+        $this->grantToRole(\Galette\Access\Roles::MEMBER, 'activities:edit');
+        foreach (['GET activities_activity_add', 'GET activities_subscription_edit'] as $label) {
+            $this->expectOK($this->app->handle($requests[$label]));
+        }
+        foreach (['GET activities_remove_activity', 'POST activities_do_remove_subscription'] as $label) {
+            $this->expectAuthMiddlewareRefused($this->app->handle($requests[$label]));
+        }
+        $test_response = $this->app->handle($requests['GET activities_activities']);
+        $this->assertStringContainsString('/activity/add', (string)$test_response->getBody());
+        $this->assertStringNotContainsString('/remove/', (string)$test_response->getBody());
+        $this->expectNoLogEntry();
+    }
 }

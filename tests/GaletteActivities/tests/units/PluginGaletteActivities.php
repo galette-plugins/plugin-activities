@@ -108,6 +108,31 @@ class PluginGaletteActivities extends GaletteTestCase
     }
 
     /**
+     * Plugin permissions, granted to staff members
+     */
+    public function testPermissions(): void
+    {
+        $plugin = $this->getPlugin();
+        $this->assertSame(
+            ['activities:read', 'activities:edit', 'activities:remove'],
+            array_map(fn(\Galette\Access\Permission $permission): string => $permission->name, $plugin->getPermissions())
+        );
+
+        $this->getMemberOne();
+        $member_two = $this->getMemberTwo();
+        $this->logMember($this->dataAdherentOne());
+        $this->grantToRole(\Galette\Access\Roles::MEMBER, 'activities:read');
+        $this->assertSame(
+            ['plugin_activities' => ['activities_activities', 'activities_subscriptions']],
+            $this->getMenusRoutes($plugin->getMenus())
+        );
+        $this->assertSame([], $plugin->getListActions($member_two));
+
+        $this->grantToRole(\Galette\Access\Roles::MEMBER, 'activities:edit');
+        $this->assertCount(1, $plugin->getListActions($member_two));
+    }
+
+    /**
      * Nothing public, no batch actions
      */
     public function testPublicMenusAndBatchActions(): void
