@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace GaletteActivities\Controllers\Crud;
 
+use Galette\Controllers\Attributes\Route;
 use Galette\Core\Pagination;
 use Galette\Entity\Adherent;
 use Galette\Repository\Members;
@@ -30,6 +31,23 @@ use Slim\Psr7\Response;
  * @extends AbstractController<SubscriptionsList>
  */
 
+#[Route(
+    name: 'activities_filter-subscriptionslist',
+    pattern: '/subscriptions/filter',
+    methods: 'POST',
+    handler: 'filter'
+)]
+#[Route(
+    name: 'activities_remove_subscription',
+    pattern: '/subscription/remove/{id:\d+}',
+    handler: 'confirmDelete'
+)]
+#[Route(
+    name: 'activities_do_remove_subscription',
+    pattern: '/subscription/remove[/{id:\d+}]',
+    methods: 'POST',
+    handler: 'delete'
+)]
 class SubscriptionsController extends AbstractController
 {
     /**
@@ -69,6 +87,10 @@ class SubscriptionsController extends AbstractController
      *
      * @param int|null $id_adh Member id
      */
+    #[Route(
+        name: 'activities_subscription_add',
+        pattern: '/subscription/add[/{id_adh:\d+}]'
+    )]
     public function add(Request $request, Response $response, ?int $id_adh = null): Response
     {
         return $this->edit(request: $request, response: $response, id: null, action: 'add', id_adh: $id_adh);
@@ -77,6 +99,11 @@ class SubscriptionsController extends AbstractController
     /**
      * Add action
      */
+    #[Route(
+        name: 'activities_storesubscription_add',
+        pattern: '/subscription/add',
+        methods: 'POST'
+    )]
     public function doAdd(Request $request, Response $response): Response
     {
         return $this->doEdit(request: $request, response: $response, id: null, action: 'add');
@@ -91,6 +118,10 @@ class SubscriptionsController extends AbstractController
      * @param string|null     $option One of 'page' or 'order'
      * @param string|int|null $value  Value of the option
      */
+    #[Route(
+        name: 'activities_subscriptions',
+        pattern: '/subscriptions[/{option:page|order}/{value:\d+}]'
+    )]
     public function list(Request $request, Response $response, ?string $option = null, string|int|null $value = null): Response
     {
         $filters = $this->getFilters($option, $value);
@@ -181,6 +212,10 @@ class SubscriptionsController extends AbstractController
      * @param string   $action Action
      * @param int|null $id_adh Member ID (for add)
      */
+    #[Route(
+        name: 'activities_subscription_edit',
+        pattern: '/subscription/edit/{id:\d+}'
+    )]
     public function edit(Request $request, Response $response, ?int $id = null, string $action = 'edit', ?int $id_adh = null): Response
     {
         $route_params = [];
@@ -260,6 +295,11 @@ class SubscriptionsController extends AbstractController
      * @param null|int $id     Model id for edit
      * @param string   $action Either add or edit
      */
+    #[Route(
+        name: 'activities_storesubscription_edit',
+        pattern: '/subscription/store',
+        methods: 'POST'
+    )]
     public function doEdit(Request $request, Response $response, ?int $id = null, string $action = 'edit'): Response
     {
         $post = $request->getParsedBody();
