@@ -8,8 +8,9 @@
 
 declare(strict_types=1);
 
-/** @var \Galette\Core\Plugins $this */
-$this->register(
+use Galette\Core\Plugins\PluginDefinition;
+
+return new PluginDefinition(
     name: 'Galette Activities',    //Name
     desc: 'Activities management', //Short description
     author: 'Johan Cwiklinski',    //Author
