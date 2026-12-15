@@ -67,8 +67,7 @@ class Subscription
         private readonly History $history,
         private readonly ObjectFactory $factory,
         int|ArrayObject|null $args = null
-    )
-    {
+    ) {
         $this->setFields();
 
         $this->creation_date = date("Y-m-d");

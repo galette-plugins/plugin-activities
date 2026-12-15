@@ -40,14 +40,14 @@ class SubscriptionsList extends Pagination
     public const int DATE_SUBSCRIPTION = 1;
     public const int DATE_CREATION = 2;
     //filters
-    private ?int $activity_filter;
-    private ?int $member_filter;
+    private ?int $activity_filter = null;
+    private ?int $member_filter = null;
 
     private int $paid_filter;
     private int $payment_type_filter;
     private ?int $date_field = null;
-    private ?string $start_date_filter; //@phpstan-ignore property.unusedType (assigned by DatesHelper::setFilterDate())
-    private ?string $end_date_filter; //@phpstan-ignore property.unusedType (assigned by DatesHelper::setFilterDate())
+    private ?string $start_date_filter = null; //@phpstan-ignore property.unusedType (assigned by DatesHelper::setFilterDate())
+    private ?string $end_date_filter = null; //@phpstan-ignore property.unusedType (assigned by DatesHelper::setFilterDate())
 
     /** @var array<int> */
     private array $selected;
