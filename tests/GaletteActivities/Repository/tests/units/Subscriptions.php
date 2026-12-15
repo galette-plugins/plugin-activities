@@ -43,13 +43,7 @@ class Subscriptions extends GaletteTestCase
      */
     private function getListIds(SubscriptionsList $filters): array
     {
-        $subscriptions = new \GaletteActivities\Repository\Subscriptions(
-            zdb: $this->zdb,
-            login: $this->login,
-            history: $this->history,
-            preferences: $this->preferences,
-            filters: $filters
-        );
+        $subscriptions = $this->container->make(\GaletteActivities\Repository\Subscriptions::class, ['filters' => $filters]);
         $ids = [];
         foreach ($subscriptions->getList() as $subscription) {
             $ids[] = $subscription->getId();
@@ -73,12 +67,7 @@ class Subscriptions extends GaletteTestCase
             ['comment' => 'Subscription comment', 'creation_date' => '2026-01-15']
         );
 
-        $subscriptions = new \GaletteActivities\Repository\Subscriptions(
-            zdb: $this->zdb,
-            login: $this->login,
-            history: $this->history,
-            preferences: $this->preferences
-        );
+        $subscriptions = $this->container->make(\GaletteActivities\Repository\Subscriptions::class);
         $list = $subscriptions->getList();
         $this->assertCount(1, $list);
         $this->assertSame('Subscription comment', $list[0]->getComment());
@@ -96,12 +85,7 @@ class Subscriptions extends GaletteTestCase
         $this->insertSubscription($climbing, $this->getMemberTwo()->id, ['end_date' => '2026-01-01']);
         $this->insertSubscription($this->insertActivity('Hiking'), $member_one->id, ['end_date' => '2025-01-01']);
 
-        $list = (new \GaletteActivities\Repository\Subscriptions(
-            zdb: $this->zdb,
-            login: $this->login,
-            history: $this->history,
-            preferences: $this->preferences
-        ))->getList();
+        $list = $this->container->make(\GaletteActivities\Repository\Subscriptions::class)->getList();
         $this->assertCount(3, $list);
         $this->assertSame('Climbing', $list[0]->getActivity()?->getName());
         $this->assertSame($list[0]->getActivity(), $list[0]->getActivity());
@@ -144,13 +128,7 @@ class Subscriptions extends GaletteTestCase
         $filters = new SubscriptionsList($this->preferences);
         $filters->paid_filter = \GaletteActivities\Repository\Subscriptions::FILTER_PAID;
         $this->assertSame([$paid_two, $paid_one], $this->getListIds($filters));
-        $subscriptions = new \GaletteActivities\Repository\Subscriptions(
-            zdb: $this->zdb,
-            login: $this->login,
-            history: $this->history,
-            preferences: $this->preferences,
-            filters: $filters
-        );
+        $subscriptions = $this->container->make(\GaletteActivities\Repository\Subscriptions::class, ['filters' => $filters]);
         $subscriptions->getList();
         $this->assertSame(15.5, $subscriptions->getSum());
 
@@ -192,13 +170,7 @@ class Subscriptions extends GaletteTestCase
 
         $filters->activity_filter = $climbing;
         $this->assertSame([$second, $first], $this->getListIds($filters));
-        $subscriptions = new \GaletteActivities\Repository\Subscriptions(
-            zdb: $this->zdb,
-            login: $this->login,
-            history: $this->history,
-            preferences: $this->preferences,
-            filters: $filters
-        );
+        $subscriptions = $this->container->make(\GaletteActivities\Repository\Subscriptions::class, ['filters' => $filters]);
         $subscriptions->getList();
         $this->assertSame(2, $subscriptions->getCount());
 

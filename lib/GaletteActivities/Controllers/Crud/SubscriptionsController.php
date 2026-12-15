@@ -98,26 +98,15 @@ class SubscriptionsController extends AbstractController
         $activity = null;
         if ($filters->activity_filter !== null) {
             try {
-                $activity = new Activity($this->zdb, $this->history, (int)$filters->activity_filter);
+                $activity = $this->factory->make(Activity::class, ['args' => (int)$filters->activity_filter]);
             } catch (NotFoundException) {
                 $filters->activity_filter = null;
             }
         }
 
-        $subscriptions = new Subscriptions(
-            zdb: $this->zdb,
-            login: $this->login,
-            history: $this->history,
-            preferences: $this->preferences,
-            filters: $filters
-        );
+        $subscriptions = $this->factory->make(Subscriptions::class, ['filters' => $filters]);
 
-        $activities = new Activities(
-            zdb: $this->zdb,
-            login: $this->login,
-            history: $this->history,
-            preferences: $this->preferences
-        );
+        $activities = $this->factory->make(Activities::class);
         $list = $subscriptions->getList();
         $count = $subscriptions->getCount();
 
@@ -127,12 +116,8 @@ class SubscriptionsController extends AbstractController
         $this->storeFilters($filters);
 
         // members
-        $m = new Members();
-        $members = $m->getDropdownMembers(
-            $this->zdb,
-            $this->login,
-            $filters->member_filter,
-        );
+        $m = $this->factory->make(Members::class);
+        $members = $m->getDropdownMembers($filters->member_filter);
 
         // display page
         $this->view->render(
@@ -199,7 +184,7 @@ class SubscriptionsController extends AbstractController
     public function edit(Request $request, Response $response, ?int $id = null, string $action = 'edit', ?int $id_adh = null): Response
     {
         $route_params = [];
-        $subscription = new Subscription($this->zdb, $this->history);
+        $subscription = $this->factory->make(Subscription::class);
 
         if ($id !== null) {
             try {
@@ -226,16 +211,11 @@ class SubscriptionsController extends AbstractController
         }
 
         //Activities
-        $activities = new Activities(
-            zdb: $this->zdb,
-            login: $this->login,
-            history: $this->history,
-            preferences: $this->preferences
-        );
+        $activities = $this->factory->make(Activities::class);
 
         // members
-        $m = new Members();
-        $members = $m->getDropdownMembers($this->zdb, $this->login);
+        $m = $this->factory->make(Members::class);
+        $members = $m->getDropdownMembers();
 
         $route_params['members'] = [
             'filters'   => $m->getFilters(),
@@ -283,7 +263,7 @@ class SubscriptionsController extends AbstractController
     public function doEdit(Request $request, Response $response, ?int $id = null, string $action = 'edit'): Response
     {
         $post = $request->getParsedBody();
-        $subscription = new Subscription($this->zdb, $this->history);
+        $subscription = $this->factory->make(Subscription::class);
         if (!empty($post['id'])) {
             try {
                 $subscription->load((int)$post['id']);
@@ -390,7 +370,7 @@ class SubscriptionsController extends AbstractController
     public function confirmRemoveTitle(array $args): string
     {
         try {
-            $subscription = new Subscription($this->zdb, $this->history, (int)$args['id']);
+            $subscription = $this->factory->make(Subscription::class, ['args' => (int)$args['id']]);
         } catch (NotFoundException) {
             return $this->getNotFoundMessage((int)$args['id']);
         }
@@ -410,7 +390,7 @@ class SubscriptionsController extends AbstractController
      */
     protected function doDelete(array $args, array $post): bool
     {
-        $subscription = new Subscription($this->zdb, $this->history, (int)$args['id']);
+        $subscription = $this->factory->make(Subscription::class, ['args' => (int)$args['id']]);
         $subscription->remove();
         return true;
     }

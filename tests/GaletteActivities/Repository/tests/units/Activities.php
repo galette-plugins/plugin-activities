@@ -43,13 +43,7 @@ class Activities extends GaletteTestCase
      */
     private function getListNames(ActivitiesList $filters): array
     {
-        $activities = new \GaletteActivities\Repository\Activities(
-            zdb: $this->zdb,
-            login: $this->login,
-            history: $this->history,
-            preferences: $this->preferences,
-            filters: $filters
-        );
+        $activities = $this->container->make(\GaletteActivities\Repository\Activities::class, ['filters' => $filters]);
         $names = [];
         foreach ($activities->getList() as $activity) {
             $names[] = $activity->getName();

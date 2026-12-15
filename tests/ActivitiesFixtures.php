@@ -51,7 +51,7 @@ trait ActivitiesFixtures
      */
     protected function createGroup(string $name, array $managers = [], array $members = []): Group
     {
-        $group = new Group();
+        $group = $this->container->make(Group::class);
         $group->setName($name);
         $this->assertTrue($group->store());
         if (count($managers)) {
