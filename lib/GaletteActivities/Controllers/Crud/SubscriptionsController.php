@@ -207,12 +207,9 @@ class SubscriptionsController extends AbstractController
         }
 
         // template variable declaration
-        $title = _T("Subscription", "activities");
-        if ($subscription->getId() !== null) {
-            $title .= ' (' . _T("modification") . ')';
-        } else {
-            $title .= ' (' . _T("creation") . ')';
-        }
+        $title = $subscription->getId() !== null
+            ? sprintf('%1$s - %2$s', _T("Subscription", "activities"), $subscription->getMember()?->sname)
+            : _T("New subscription", "activities");
 
         //Activities
         $activities = new Activities($this->zdb, $this->login, $this->history, $this->preferences);

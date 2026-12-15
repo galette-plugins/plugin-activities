@@ -139,12 +139,9 @@ class ActivitiesController extends AbstractController
         }
 
         // template variable declaration
-        $title = _T("Activity", "activities");
-        if ($activity->getId() !== null) {
-            $title .= ' (' . _T("modification") . ')';
-        } else {
-            $title .= ' (' . _T("creation") . ')';
-        }
+        $title = $activity->getId() !== null
+            ? sprintf('%1$s - %2$s', _T("Activity", "activities"), $activity->getName())
+            : _T("New activity", "activities");
 
         //Groups
         $groups = new Groups($this->zdb, $this->login);
