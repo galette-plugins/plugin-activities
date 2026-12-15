@@ -59,13 +59,25 @@ class PluginGaletteActivities extends GalettePlugin implements MenuProviderInter
             ),
             new Permission(
                 name: 'activities:edit',
-                label: _T('Create and edit activities and subscriptions', 'activities'),
+                label: _T('Create and edit activities', 'activities'),
                 level: Authentication::ACCESS_STAFF,
                 group: false
             ),
             new Permission(
                 name: 'activities:remove',
-                label: _T('Remove activities and subscriptions', 'activities'),
+                label: _T('Remove activities', 'activities'),
+                level: Authentication::ACCESS_STAFF,
+                group: false
+            ),
+            new Permission(
+                name: 'activities:subscription-edit',
+                label: _T('Create and edit subscriptions', 'activities'),
+                level: Authentication::ACCESS_STAFF,
+                group: false
+            ),
+            new Permission(
+                name: 'activities:subscription-remove',
+                label: _T('Remove subscriptions', 'activities'),
                 level: Authentication::ACCESS_STAFF,
                 group: false
             )
@@ -126,7 +138,7 @@ class PluginGaletteActivities extends GalettePlugin implements MenuProviderInter
      */
     public function getListActions(Adherent $member): array
     {
-        if (!$this->accessControl->can('activities:edit')) {
+        if (!$this->accessControl->can('activities:subscription-edit')) {
             return [];
         }
 
