@@ -111,7 +111,7 @@ class Routes extends GaletteRoutingTestCase
         foreach ($requests as $label => $request) {
             try {
                 $test_response = $this->app->handle($request);
-                if (in_array($label, ['GET activities_activities', 'GET activities_subscriptions'], true)) {
+                if (in_array($label, ['GET activities_activities', 'GET activities_subscriptions'], strict: true)) {
                     $this->expectOK($test_response);
                     $body = (string)$test_response->getBody();
                     $this->assertStringNotContainsString('/activity/add', $body);
