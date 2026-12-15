@@ -334,7 +334,7 @@ class SubscriptionsController extends GaletteRoutingTestCase
         $body = (string)$test_response->getBody();
         $this->assertMatchesRegularExpression('/<option\s+value="' . $activity . '"\s+selected="selected"/', $body);
         $this->assertStringContainsString('<input type="number" step="0.01" name="payment_amount" id="payment_amount" value="" placeholder="12.5"/>', $body);
-        $this->assertFalse(isset($this->session->plugin_activities_subscription));
+        $this->assertFalse(isset($this->session->form_values_activities_subscription_new));
         //reloaded form is checked, not stored
         $this->expectLogEntry(\Analog\Analog::ERROR, 'Subscription date is mandatory');
         $this->expectNoLogEntry();
