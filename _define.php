@@ -22,8 +22,13 @@ return new PluginDefinition(
         'activities_activities'                                     => 'activities:read',
         'activities_subscriptions'                                  => 'activities:read',
         '/^activities_filter-(activities|subscriptions)list$/'      => 'activities:read',
-        '/^activities_(store)?(activity|subscription)_(add|edit)$/' => 'activities:edit',
-        '/^activities_(do_)?remove_(activity|subscription)$/'       => 'activities:remove'
+        '/^activities_(store)?activity_(add|edit)$/'                => 'activities:edit',
+        '/^activities_(store)?subscription_(add|edit)$/'            => 'activities:subscription-edit',
+        //exact names: Galette catches every route containing "remove" in a regular expression
+        'activities_remove_activity'                                => 'activities:remove',
+        'activities_do_remove_activity'                             => 'activities:remove',
+        'activities_remove_subscription'                            => 'activities:subscription-remove',
+        'activities_do_remove_subscription'                         => 'activities:subscription-remove'
     ],
     dbver: 1.1
 );

@@ -129,17 +129,36 @@ class Routes extends GaletteRoutingTestCase
             }
         }
 
-        //forms, but no removal
+        //activities forms, but neither subscriptions forms nor removal
         $this->grantToRole(\Galette\Access\Roles::MEMBER, 'activities:edit');
-        foreach (['GET activities_activity_add', 'GET activities_subscription_edit'] as $label) {
-            $this->expectOK($this->app->handle($requests[$label]));
-        }
-        foreach (['GET activities_remove_activity', 'POST activities_do_remove_subscription'] as $label) {
+        $this->expectOK($this->app->handle($requests['GET activities_activity_add']));
+        foreach (
+            [
+                'GET activities_subscription_edit',
+                'GET activities_remove_activity',
+                'POST activities_do_remove_subscription'
+            ] as $label
+        ) {
             $this->expectAuthMiddlewareRefused($this->app->handle($requests[$label]));
         }
         $test_response = $this->app->handle($requests['GET activities_activities']);
         $this->assertStringContainsString('/activity/add', (string)$test_response->getBody());
         $this->assertStringNotContainsString('/remove/', (string)$test_response->getBody());
+        $test_response = $this->app->handle($requests['GET activities_subscriptions']);
+        $this->assertStringNotContainsString('/subscription/add', (string)$test_response->getBody());
+
+        //subscriptions forms, still no removal
+        $this->grantToRole(\Galette\Access\Roles::MEMBER, 'activities:subscription-edit');
+        $this->expectOK($this->app->handle($requests['GET activities_subscription_edit']));
+        $this->expectAuthMiddlewareRefused($this->app->handle($requests['POST activities_do_remove_subscription']));
+        $test_response = $this->app->handle($requests['GET activities_subscriptions']);
+        $this->assertStringContainsString('/subscription/add', (string)$test_response->getBody());
+        $this->assertStringNotContainsString('/remove/', (string)$test_response->getBody());
+
+        //removal of subscriptions only
+        $this->grantToRole(\Galette\Access\Roles::MEMBER, 'activities:subscription-remove');
+        $this->expectOK($this->app->handle($requests['GET activities_remove_subscription']));
+        $this->expectAuthMiddlewareRefused($this->app->handle($requests['GET activities_remove_activity']));
         $this->expectNoLogEntry();
     }
 }

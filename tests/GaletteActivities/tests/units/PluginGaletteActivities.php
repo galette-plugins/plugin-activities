@@ -114,7 +114,13 @@ class PluginGaletteActivities extends GaletteTestCase
     {
         $plugin = $this->getPlugin();
         $this->assertSame(
-            ['activities:read', 'activities:edit', 'activities:remove'],
+            [
+                'activities:read',
+                'activities:edit',
+                'activities:remove',
+                'activities:subscription-edit',
+                'activities:subscription-remove'
+            ],
             array_map(fn(\Galette\Access\Permission $permission): string => $permission->name, $plugin->getPermissions())
         );
 
@@ -128,7 +134,11 @@ class PluginGaletteActivities extends GaletteTestCase
         );
         $this->assertSame([], $plugin->getListActions($member_two));
 
+        //managing activities does not allow to subscribe members
         $this->grantToRole(\Galette\Access\Roles::MEMBER, 'activities:edit');
+        $this->assertSame([], $plugin->getListActions($member_two));
+
+        $this->grantToRole(\Galette\Access\Roles::MEMBER, 'activities:subscription-edit');
         $this->assertCount(1, $plugin->getListActions($member_two));
     }
 
