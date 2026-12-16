@@ -1,0 +1,157 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Cognitive complexity for "GaletteActivities\\Entity\\Activity\:\:check\(\)" is 19, keep it under 15$#'
+			identifier: complexity.functionLike
+			count: 1
+			path: lib/GaletteActivities/Entity/Activity.php
+
+		-
+			message: '#^Cognitive complexity for "GaletteActivities\\Entity\\Subscription\:\:check\(\)" is 39, keep it under 15$#'
+			identifier: complexity.functionLike
+			count: 1
+			path: lib/GaletteActivities/Entity/Subscription.php
+
+		-
+			message: '#^Cognitive complexity for "GaletteActivities\\Entity\\Subscription\:\:store\(\)" is 17, keep it under 15$#'
+			identifier: complexity.functionLike
+			count: 1
+			path: lib/GaletteActivities/Entity/Subscription.php
+
+		-
+			message: '#^Class DateTime is unsafe to use\. Its methods can return FALSE instead of throwing an exception\. Please add ''use Safe\\DateTime;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.class
+			count: 2
+			path: lib/GaletteActivities/Repository/Subscriptions.php
+
+		-
+			message: '#^Function preg_match_all is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\preg_match_all;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: tests/GaletteActivities/Controllers/Crud/tests/units/ActivitiesController.php
+
+		-
+			message: '#^Function strtotime is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\strtotime;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: tests/GaletteActivities/Controllers/Crud/tests/units/ActivitiesController.php
+
+		-
+			message: '#^Function preg_match_all is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\preg_match_all;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: tests/GaletteActivities/Controllers/Crud/tests/units/SubscriptionsController.php
+
+		-
+			message: '#^Function strtotime is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\strtotime;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 3
+			path: tests/GaletteActivities/Controllers/Crud/tests/units/SubscriptionsController.php
+
+		-
+			message: '#^Function preg_match_all is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\preg_match_all;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 2
+			path: tests/GaletteActivities/Controllers/tests/units/Routes.php
+
+		-
+			message: '#^Function preg_replace is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\preg_replace;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: tests/GaletteActivities/Controllers/tests/units/Routes.php
+
+		-
+			message: '#^Function strtotime is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\strtotime;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: tests/GaletteActivities/Controllers/tests/units/Routes.php
+
+		-
+			message: '#^Call to method PHPUnit\\Framework\\Assert\:\:assertCount\(\) with 1 and array\{\} will always evaluate to false\.$#'
+			identifier: method.impossibleType
+			count: 1
+			path: tests/GaletteActivities/Entity/tests/units/Activity.php
+
+		-
+			message: '#^Function preg_match_all is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\preg_match_all;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: tests/GaletteActivities/Entity/tests/units/Activity.php
+
+		-
+			message: '#^Function strtotime is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\strtotime;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: tests/GaletteActivities/Entity/tests/units/Activity.php
+
+		-
+			message: '#^Class DateTime is unsafe to use\. Its methods can return FALSE instead of throwing an exception\. Please add ''use Safe\\DateTime;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.class
+			count: 4
+			path: tests/GaletteActivities/Entity/tests/units/Subscription.php
+
+		-
+			message: '#^Function preg_match_all is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\preg_match_all;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: tests/GaletteActivities/Entity/tests/units/Subscription.php
+
+		-
+			message: '#^Function strtotime is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\strtotime;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 5
+			path: tests/GaletteActivities/Entity/tests/units/Subscription.php
+
+		-
+			message: '#^Function preg_match_all is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\preg_match_all;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: tests/GaletteActivities/Repository/tests/units/Activities.php
+
+		-
+			message: '#^Function strtotime is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\strtotime;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: tests/GaletteActivities/Repository/tests/units/Activities.php
+
+		-
+			message: '#^Call to method PHPUnit\\Framework\\Assert\:\:assertCount\(\) with 3 and array\{int, int, int\} will always evaluate to true\.$#'
+			identifier: method.alreadyNarrowedType
+			count: 1
+			path: tests/GaletteActivities/Repository/tests/units/Subscriptions.php
+
+		-
+			message: '#^Function preg_match_all is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\preg_match_all;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: tests/GaletteActivities/Repository/tests/units/Subscriptions.php
+
+		-
+			message: '#^Function strtotime is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\strtotime;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 4
+			path: tests/GaletteActivities/Repository/tests/units/Subscriptions.php
+
+		-
+			message: '#^Call to method PHPUnit\\Framework\\Assert\:\:assertCount\(\) with 1 and array\{\} will always evaluate to false\.$#'
+			identifier: method.impossibleType
+			count: 1
+			path: tests/GaletteActivities/tests/units/PluginGaletteActivities.php
+
+		-
+			message: '#^Function preg_match_all is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\preg_match_all;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: tests/GaletteActivities/tests/units/PluginGaletteActivities.php
+
+		-
+			message: '#^Function strtotime is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\strtotime;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: tests/GaletteActivities/tests/units/PluginGaletteActivities.php
+
+		-
+			message: '#^Function define is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\define;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: tests/TestsBootstrap.php
