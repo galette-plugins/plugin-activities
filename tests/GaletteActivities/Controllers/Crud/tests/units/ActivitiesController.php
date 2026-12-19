@@ -167,6 +167,7 @@ class ActivitiesController extends GaletteRoutingTestCase
     public function testList(): void
     {
         $this->logSuperAdmin();
+        $this->preferences->pref_currency = 'EUR';
         $group = $this->createGroup('Climbers');
         $this->insertActivity('Climbing', $group->getId(), ['price' => 12.5]);
         $this->insertActivity('Hiking', id_group: null, data: ['price' => null]);
@@ -177,11 +178,16 @@ class ActivitiesController extends GaletteRoutingTestCase
         $body = (string)$test_response->getBody();
         $this->assertStringContainsString('3 activities', $body);
         $this->assertStringContainsString('Climbing', $body);
-        $this->assertStringContainsString('12.50', $body);
+        $this->assertStringContainsString('<td data-col-label="Price">€12.50</td>', $body);
         $this->assertStringContainsString('Climbers', $body);
         $this->assertStringContainsString('Hiking', $body);
         //free activities have a price
-        $this->assertStringContainsString('<td data-col-label="Price">0.00</td>', $body);
+        $this->assertStringContainsString('<td data-col-label="Price">€0.00</td>', $body);
+        $this->assertStringContainsString('<td data-col-label="Price"></td>', $body);
+
+        $this->preferences->pref_currency = '';
+        $body = (string)$this->app->handle($this->createRequest('activities_activities'))->getBody();
+        $this->assertStringContainsString('<td data-col-label="Price">12.50</td>', $body);
         $this->expectNoLogEntry();
     }
 
@@ -191,6 +197,7 @@ class ActivitiesController extends GaletteRoutingTestCase
     public function testForms(): void
     {
         $this->logSuperAdmin();
+        $this->preferences->pref_currency = 'EUR';
         $group = $this->createGroup('Climbers');
         $id = $this->insertActivity('Climbing', $group->getId(), ['type' => 'ESC', 'comment' => 'Indoor']);
 
@@ -212,7 +219,8 @@ class ActivitiesController extends GaletteRoutingTestCase
         );
         $this->assertStringContainsString('value="Climbing"', $body);
         $this->assertStringContainsString('value="ESC"', $body);
-        $this->assertStringContainsString('<input type="number" step="0.01" name="price" id="price" value="10"/>', $body);
+        $this->assertStringContainsString('<input type="text" inputmode="decimal" name="price" id="price" value="10" aria-describedby="price-currency"/>', $body);
+        $this->assertStringContainsString('id="price-currency">€</div>', $body);
         $this->assertStringContainsString('Indoor', $body);
         $this->assertMatchesRegularExpression('/<option\s+value="' . $group->getId() . '"\s+selected="selected"/', $body);
         $this->expectNoLogEntry();

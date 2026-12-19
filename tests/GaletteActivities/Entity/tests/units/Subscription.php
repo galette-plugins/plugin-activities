@@ -471,4 +471,38 @@ class Subscription extends GaletteTestCase
 
         $this->expectInvalid($data + ['payment_amount' => 'twelve'], ['Amount must be a number.']);
     }
+
+    /**
+     * Amounts have no more decimals than the currency, unless they already are stored or are the activity price
+     */
+    public function testCheckAmountDecimals(): void
+    {
+        $member_one = $this->getMemberOne();
+        $activity = $this->insertActivity('Climbing', id_group: null, data: ['price' => 12.5]);
+        $data = [
+            'activity' => $activity,
+            'member' => $member_one->id,
+            'subscription_date' => '2027-01-01',
+            'end_date' => '2027-12-31',
+            'save' => '1',
+        ];
+
+        $this->preferences->pref_currency = 'EUR';
+        $this->expectInvalid($data + ['payment_amount' => '12.345'], ['Amount cannot have more than 2 decimals']);
+
+        $this->preferences->pref_currency = 'XPF';
+        $this->expectInvalid($data + ['payment_amount' => '7.25'], ['Decimals are not allowed in amounts']);
+
+        //activity price, given or not
+        $subscription = $this->container->make(\GaletteActivities\Entity\Subscription::class);
+        $this->assertTrue($subscription->check($data + ['payment_amount' => '12.5']));
+        $this->assertTrue($subscription->check($data + ['payment_amount' => '']));
+        $this->assertSame(12.5, $subscription->getAmount());
+
+        //amount in database
+        $id = $this->insertSubscription($activity, $member_one->id, ['payment_amount' => 7.25]);
+        $subscription = $this->container->make(\GaletteActivities\Entity\Subscription::class, ['args' => $id]);
+        $this->assertTrue($subscription->check($data + ['payment_amount' => '7.25']));
+        $this->assertSame(7.25, $subscription->getAmount());
+    }
 }

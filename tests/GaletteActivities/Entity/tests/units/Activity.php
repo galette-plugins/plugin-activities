@@ -202,6 +202,26 @@ class Activity extends GaletteTestCase
     }
 
     /**
+     * Prices have no more decimals than the currency, unless they already are stored
+     */
+    public function testCheckPriceDecimals(): void
+    {
+        $this->preferences->pref_currency = 'EUR';
+        $this->expectInvalid(['name' => 'Climbing', 'price' => '12.345'], ['Amount cannot have more than 2 decimals']);
+
+        $this->preferences->pref_currency = 'XPF';
+        $this->expectInvalid(['name' => 'Climbing', 'price' => '12.5'], ['Decimals are not allowed in amounts']);
+
+        $id = $this->insertActivity('Climbing', id_group: null, data: ['price' => 12.5]);
+        $activity = $this->container->make(\GaletteActivities\Entity\Activity::class, ['args' => $id]);
+        $this->assertFalse($activity->check(['name' => 'Climbing', 'price' => '12.4']));
+        $this->expectLogEntry(\Analog\Analog::ERROR, 'Error(s) checking activity before store');
+        //price in database is accepted, even once another one has been refused
+        $this->assertTrue($activity->check(['name' => 'Climbing', 'price' => '12.5']));
+        $this->assertTrue($activity->check(['name' => 'Climbing', 'price' => '13']));
+    }
+
+    /**
      * Subscriptions are removed with their activity, members stay in the group
      */
     public function testRemoveCascades(): void
