@@ -233,6 +233,7 @@ class SubscriptionsController extends GaletteRoutingTestCase
     public function testList(): void
     {
         $this->logSuperAdmin();
+        $this->preferences->pref_currency = 'EUR';
         $member_one = $this->getMemberOne();
         $climbing = $this->insertActivity('Climbing');
         $this->insertSubscription($climbing, $member_one->id, ['payment_amount' => 12.5, 'is_paid' => true]);
@@ -245,8 +246,8 @@ class SubscriptionsController extends GaletteRoutingTestCase
         $this->assertStringContainsString('Climbing', $body);
         $this->assertStringContainsString('Hiking', $body);
         $this->assertStringContainsString($member_one->sfullname, $body);
-        $this->assertStringContainsString('<td class="subscription-paid" data-col-label="Amount">12.50</td>', $body);
-        $this->assertStringContainsString('Found subscriptions total 17.50', $body);
+        $this->assertStringContainsString('<td class="subscription-paid" data-col-label="Amount">€12.50</td>', $body);
+        $this->assertStringContainsString('Found subscriptions total €17.50', $body);
         //removal modal
         $this->assertStringContainsString('_removeItems', $body);
         $this->assertScriptsHaveNonce($body);
@@ -305,6 +306,7 @@ class SubscriptionsController extends GaletteRoutingTestCase
     public function testReloadForm(): void
     {
         $this->logSuperAdmin();
+        $this->preferences->pref_currency = '';
         $member_one = $this->getMemberOne();
         $activity = $this->insertActivity('Climbing', id_group: null, data: ['price' => 12.5]);
 
@@ -333,7 +335,7 @@ class SubscriptionsController extends GaletteRoutingTestCase
         $this->assertSame(200, $test_response->getStatusCode());
         $body = (string)$test_response->getBody();
         $this->assertMatchesRegularExpression('/<option\s+value="' . $activity . '"\s+selected="selected"/', $body);
-        $this->assertStringContainsString('<input type="number" step="0.01" name="payment_amount" id="payment_amount" value="" placeholder="12.5"/>', $body);
+        $this->assertStringContainsString('<input type="text" inputmode="decimal" name="payment_amount" id="payment_amount" value="" placeholder="12.5"/>', $body);
         $this->assertFalse(isset($this->session->form_values_activities_subscription_new));
         //reloaded form is checked, not stored
         $this->expectLogEntry(\Analog\Analog::ERROR, 'Subscription date is mandatory');

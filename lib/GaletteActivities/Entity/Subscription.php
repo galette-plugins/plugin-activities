@@ -19,6 +19,7 @@ use Galette\Entity\Group;
 use Galette\Entity\PaymentType;
 use Analog\Analog;
 use Galette\Helpers\EntityHelper;
+use Galette\Util\Currency;
 use GaletteActivities\NotFoundException;
 
 /**
@@ -41,9 +42,10 @@ class Subscription
     private ?Activity $activity = null;
     private ?int $id_member = null;
     private ?Adherent $member = null;
-    //activity and member as stored in database
+    //activity, member and amount as stored in database
     private ?int $stored_activity = null;
     private ?int $stored_member = null;
+    private ?float $stored_amount = null;
     private bool $paid = true;
     private ?float $payment_amount = null;
     private int $payment_method = PaymentType::OTHER;
@@ -55,17 +57,19 @@ class Subscription
     /**
      * Default constructor
      *
-     * @param Db                                  $zdb     Database instance
-     * @param History                             $history History instance
-     * @param ObjectFactory                       $factory Object factory
-     * @param null|int|ArrayObject<string, mixed> $args    Either a ResultSet row or its id for to load
-     *                                                     a specific subscription, or null to just
-     *                                                     instanciate object
+     * @param Db                                  $zdb      Database instance
+     * @param History                             $history  History instance
+     * @param ObjectFactory                       $factory  Object factory
+     * @param Currency                            $currency Currency of the instance
+     * @param null|int|ArrayObject<string, mixed> $args     Either a ResultSet row or its id for to load
+     *                                                      a specific subscription, or null to just
+     *                                                      instanciate object
      */
     public function __construct(
         private readonly Db $zdb,
         private readonly History $history,
         private readonly ObjectFactory $factory,
+        private readonly Currency $currency,
         int|ArrayObject|null $args = null
     ) {
         $this->setFields();
@@ -92,6 +96,7 @@ class Subscription
         $this->stored_member = $this->id_member;
         $this->paid = (bool)$r['is_paid'];
         $this->payment_amount = $r['payment_amount'] === null ? null : (float)$r['payment_amount'];
+        $this->stored_amount = $this->payment_amount;
         $this->payment_method = (int)$r['payment_method'];
         $this->creation_date = $r['creation_date'];
         $this->subscription_date = $r['subscription_date'];
@@ -138,6 +143,7 @@ class Subscription
         if ($amount !== null && $amount !== '') {
             if (is_numeric($amount)) {
                 $this->payment_amount = (float)$amount;
+                $this->checkAmountDecimals($this->payment_amount);
             } else {
                 $this->errors[] = _T('Amount must be a number.', 'activities');
             }
@@ -283,6 +289,7 @@ class Subscription
         });
         $this->stored_activity = $this->id_activity;
         $this->stored_member = $this->id_member;
+        $this->stored_amount = $this->payment_amount;
     }
 
     /**
@@ -362,6 +369,20 @@ class Subscription
         $this->id_activity = $activity->getId();
         $this->activity = $activity;
         return $this;
+    }
+
+    /**
+     * Check decimals of posted amount: the one already stored and the price of
+     * the activity are accepted as they are, they may come from another currency
+     *
+     * @param float $amount Posted amount
+     */
+    private function checkAmountDecimals(float $amount): void
+    {
+        $error = $this->currency->checkDecimals($amount, $this->stored_amount, $this->getAmountFromActivity());
+        if ($error !== null) {
+            $this->errors[] = $error;
+        }
     }
 
     /**

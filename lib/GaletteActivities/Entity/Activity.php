@@ -17,6 +17,7 @@ use Galette\Core\ObjectFactory;
 use Analog\Analog;
 use Galette\Entity\Group;
 use Galette\Helpers\EntityHelper;
+use Galette\Util\Currency;
 use Laminas\Db\Sql\Expression;
 
 /**
@@ -38,6 +39,8 @@ class Activity
     private string $name = '';
     private string $type = '';
     private ?float $price = null;
+    //price as stored in database
+    private ?float $stored_price = null;
     private ?int $id_group = null;
     private ?Group $group = null;
     private ?string $creation_date = null;
@@ -46,17 +49,19 @@ class Activity
     /**
      * Default constructor
      *
-     * @param Db                                  $zdb     Database instance
-     * @param History                             $history History instance
-     * @param ObjectFactory                       $factory Object factory
-     * @param null|int|ArrayObject<string, mixed> $args    Either a ResultSet row or its id for to load
-     *                                                     a specific activity, or null to just
-     *                                                     instanciate object
+     * @param Db                                  $zdb      Database instance
+     * @param History                             $history  History instance
+     * @param ObjectFactory                       $factory  Object factory
+     * @param Currency                            $currency Currency of the instance
+     * @param null|int|ArrayObject<string, mixed> $args     Either a ResultSet row or its id for to load
+     *                                                      a specific activity, or null to just
+     *                                                      instanciate object
      */
     public function __construct(
         private readonly Db $zdb,
         private readonly History $history,
         private readonly ObjectFactory $factory,
+        private readonly Currency $currency,
         int|ArrayObject|null $args = null
     ) {
         $this->setFields();
@@ -79,6 +84,7 @@ class Activity
         $this->name = $r['name'];
         $this->type = $r['type'] ?? '';
         $this->price = $r['price'] === null ? null : (float)$r['price'];
+        $this->stored_price = $this->price;
         $this->id_group = $r['id_group'] === null ? null : (int)$r['id_group'];
         $this->creation_date = $r['creation_date'];
         $this->comment = $r['comment'];
@@ -112,15 +118,7 @@ class Activity
             $this->type = '';
         }
 
-        //accept comma as decimal separator
-        $price = strtr(trim((string)($values['price'] ?? '')), ',', '.');
-        if ($price === '') {
-            $this->price = null;
-        } elseif (is_numeric($price)) {
-            $this->price = (float)$price;
-        } else {
-            $this->errors[] = _T('Price must be a number.', 'activities');
-        }
+        $this->checkPrice((string)($values['price'] ?? ''));
 
         if (isset($values['id_group']) && !empty($values['id_group'])) {
             $this->id_group = (int)$values['id_group'];
@@ -200,6 +198,32 @@ class Activity
                 }
             }
         });
+        $this->stored_price = $this->price;
+    }
+
+    /**
+     * Check posted price
+     *
+     * @param string $price Posted price
+     */
+    private function checkPrice(string $price): void
+    {
+        //accept comma as decimal separator
+        $price = strtr(trim($price), ',', '.');
+        if ($price === '') {
+            $this->price = null;
+            return;
+        }
+        if (!is_numeric($price)) {
+            $this->errors[] = _T('Price must be a number.', 'activities');
+            return;
+        }
+
+        $this->price = (float)$price;
+        $error = $this->currency->checkDecimals($this->price, $this->stored_price);
+        if ($error !== null) {
+            $this->errors[] = $error;
+        }
     }
 
     /**
