@@ -1,3 +1,6 @@
+* Unreleased - 1.2.2
+- Fix subscriptions list sort from columns headers
+
 * 2026-11-10 - 1.2.1
 - Display groups full names in groups dropdown
 - New Croatian translation, update other languages
