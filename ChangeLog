@@ -2,6 +2,7 @@
 - Galette 1.4 compatible
 - Permissions to see activities and subscriptions, and to manage each of them, given to staff members
 - Amounts displayed with the currency set in Galette, and checked against its decimals
+- Fix subscriptions list sort from columns headers
 
 * 2026-11-10 - 1.2.1
 - Display groups full names in groups dropdown

@@ -255,6 +255,34 @@ class SubscriptionsController extends GaletteRoutingTestCase
     }
 
     /**
+     * Subscriptions are ordered from columns headers
+     */
+    public function testOrder(): void
+    {
+        $this->logSuperAdmin();
+        $member_one = $this->getMemberOne();
+        //ids are in another order than names
+        foreach (['Diving', 'Climbing', 'Hiking'] as $name) {
+            $this->insertSubscription($this->insertActivity($name), $member_one->id);
+        }
+
+        $args = ['option' => 'order', 'value' => (string)\GaletteActivities\Repository\Subscriptions::ORDERBY_ACTIVITY];
+        $orders = [];
+        for ($i = 0; $i < 2; ++$i) {
+            $test_response = $this->app->handle($this->createRequest('activities_subscriptions', $args));
+            $this->assertSame(200, $test_response->getStatusCode());
+            $this->expectNoLogEntry();
+            preg_match_all('#/activity/edit/\d+">([^<]+)</a>#', (string)$test_response->getBody(), $matches);
+            $orders[] = $matches[1];
+        }
+
+        //latest first, then the other way round when the same header is used again
+        $this->assertSame([['Hiking', 'Diving', 'Climbing'], ['Climbing', 'Diving', 'Hiking']], $orders);
+
+        $this->getSubscriptionsFilters()->reinit();
+    }
+
+    /**
      * Every filter is stored, and can be reset
      */
     public function testFilters(): void
