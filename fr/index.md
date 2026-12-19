@@ -13,8 +13,8 @@ montant, en vert quand elles sont payées](images/home/subscriptions.png)
 
 * **Un tarif pour chacune** Il est proposé à chaque nouvelle souscription, et
   vous pouvez le changer pour un adhérent.
-* **Avec son type** Un code de trois lettres au plus distingue la
-  musique du sport.
+* **Avec son type** Un code de trois lettres au plus distingue la musique du
+  sport.
 * **Liées à un groupe** Qui s'inscrit au yoga entre dans le groupe yoga de
   Galette. Vous pouvez ensuite écrire à tout le groupe.
 
@@ -44,7 +44,7 @@ chèque](images/home/subscribe.png)
 ![Les cinq souscriptions impayées, en rouge, avec leur total de
 660](images/home/unpaid.png)
 
-## Est-ce pour vous ?
+## Est-ce pour vous ?
 
 ### Des ateliers toute l'année
 
@@ -60,7 +60,7 @@ plus est noté ici.
 Les membres du bureau et les administrateurs gèrent tout. Les adhérents ne
 s'inscrivent pas eux-mêmes.
 
-## Prêt pour la nouvelle saison ?
+## Prêt pour la nouvelle saison ?
 
 Le plugin est libre et gratuit. Téléchargez-le avec le bouton en haut de cette
 page, puis suivez la documentation.
