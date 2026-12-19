@@ -1,31 +1,69 @@
 ---
 title: Galette Activities
-description: Gestion des activités
+description: Qui fait quoi cette saison, et qui a payé
 ---
 
-Un plugin [Galette](https://galette.eu) pour gérer les activités et les
-souscriptions des adhérents.
+Chorale, yoga, poterie, théâtre : listez les activités de votre association et
+leurs tarifs, puis inscrivez vos adhérents. Fini le tableur pour chaque atelier.
 
-Ce plugin a été développé pour [l'Association
-l'Aphyllanthe](https://www.aphyllanthe.fr/). Il fournit :
+![Les souscriptions d'une association de loisirs : activité, adhérent, dates et
+montant, en vert quand elles sont payées](images/home/subscriptions.png)
 
-* gestion d'activités,
-* gestion de souscriptions.
+## Toutes vos activités au même endroit
 
-* [documentation](documentation.html)
-* [bogues et
-  fonctionnalités](https://github.com/galette-plugins/plugin-activities/issues)
-* [code source](https://github.com/galette-plugins/plugin-activities)
-* listes de diffusion :
-  [utilisateurs](https://lists.mailman3.com/postorius/lists/galette-users.mailman3.com/),
-  [développeurs](https://lists.mailman3.com/postorius/lists/galette-devel.mailman3.com/)
+* **Un tarif pour chacune** Il est proposé à chaque nouvelle souscription, et
+  vous pouvez le changer pour un adhérent.
+* **Avec son type** Un code de trois lettres au plus distingue la
+  musique du sport.
+* **Liées à un groupe** Qui s'inscrit au yoga entre dans le groupe yoga de
+  Galette. Vous pouvez ensuite écrire à tout le groupe.
 
-Pour l'utiliser, vous avez besoin d'une Galette assez récente — la version
-requise est affichée en haut de cette page — et le plugin lui-même, soit par :
+![Six activités, de la chorale à la randonnée, avec leur type, leur tarif et
+leur groupe](images/home/activities.png)
 
-* le télécharger à l'aide des boutons en haut de la page,
-* ou utiliser le [code source depuis le
-  dépôt](https://github.com/galette-plugins/plugin-activities), ce qui demandes
-  quelques compétences techniques.
+## Une inscription en une minute
 
-Voir la [documentation](documentation.html) pour les étapes d'installation.
+* **Depuis la liste des adhérents** Un bouton à côté de chaque nom ouvre le
+  formulaire, déjà rempli avec l'adhérent.
+* **Pour toute la saison** Vous fixez les dates de début et de fin de chaque
+  souscription.
+* **Pas de doublon** Galette vous prévient quand l'adhérent a déjà cette
+  activité.
+
+![La souscription d'une adhérente au yoga : un montant de 120, payé par
+chèque](images/home/subscribe.png)
+
+## Vous savez qui doit encore payer
+
+* **Les paiements sautent aux yeux** En vert, c'est payé ; en rouge, non.
+* **Seulement ce que vous cherchez** Une activité, un adhérent, un moyen de
+  paiement, ou les souscriptions impayées.
+* **Le total est calculé** Il suit votre recherche. Ici, ce qu'il reste à
+  encaisser.
+
+![Les cinq souscriptions impayées, en rouge, avec leur total de
+660](images/home/unpaid.png)
+
+## Est-ce pour vous ?
+
+### Des ateliers toute l'année
+
+Yoga le lundi, chorale le jeudi : chacun a son tarif et ses inscrits.
+
+### Une cotisation, et des options
+
+La cotisation reste dans les contributions de Galette. Ce que chacun prend en
+plus est noté ici.
+
+### Pour le bureau
+
+Les membres du bureau et les administrateurs gèrent tout. Les adhérents ne
+s'inscrivent pas eux-mêmes.
+
+## Prêt pour la nouvelle saison ?
+
+Le plugin est libre et gratuit. Téléchargez-le avec le bouton en haut de cette
+page, puis suivez la documentation.
+
+**[Lire la documentation](documentation.html)** [Poser une
+question](https://github.com/galette-plugins/plugin-activities/issues)
