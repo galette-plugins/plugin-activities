@@ -1,67 +1,69 @@
 ---
 title: Galette Activities
-description: Who does what this season, and who has paid
+description: Qui fait quoi cette saison, et qui a payé
 ---
 
-Choir, yoga, pottery, theatre: list the activities of your association and their
-prices, then subscribe your members. No more spreadsheet for each workshop.
+Chorale, yoga, poterie, théâtre : listez les activités de votre association et
+leurs tarifs, puis inscrivez vos adhérents. Fini le tableur pour chaque atelier.
 
-![The subscriptions of an arts and leisure association: activity, member, dates
-and amount, in green when they are paid](images/home/subscriptions.png)
+![Les souscriptions d'une association de loisirs : activité, adhérent, dates et
+montant, en vert quand elles sont payées](images/home/subscriptions.png)
 
-## All your activities in one place
+## Toutes vos activités au même endroit
 
-* **A price for each** It is suggested for every new subscription, and you can
-  change it for one member.
-* **With its type** A short code of three letters at most tells music from
+* **Un tarif pour chacune** Il est proposé à chaque nouvelle souscription, et
+  vous pouvez le changer pour un adhérent.
+* **Avec son type** Un code de trois lettres au plus distingue la musique du
   sport.
-* **Linked to a group** Whoever subscribes to yoga joins the yoga group of
-  Galette. You can then write to the whole group.
+* **Liées à un groupe** Qui s'inscrit au yoga entre dans le groupe yoga de
+  Galette. Vous pouvez ensuite écrire à tout le groupe.
 
-![Six activities, from the choir to hiking, with their type, price and
-group](images/home/activities.png)
+![Six activités, de la chorale à la randonnée, avec leur type, leur tarif et
+leur groupe](images/home/activities.png)
 
-## Subscribe a member in a minute
+## Une inscription en une minute
 
-* **From the list of members** A button next to each name opens the form,
-  already filled in with the member.
-* **For the whole season** You set the start and end dates of each subscription.
-* **No duplicates** Galette warns you when the member already has this activity.
+* **Depuis la liste des adhérents** Un bouton à côté de chaque nom ouvre le
+  formulaire, déjà rempli avec l'adhérent.
+* **Pour toute la saison** Vous fixez les dates de début et de fin de chaque
+  souscription.
+* **Pas de doublon** Galette vous prévient quand l'adhérent a déjà cette
+  activité.
 
-![The subscription of a member to yoga: the amount of 120, paid by
-check](images/home/subscribe.png)
+![La souscription d'une adhérente au yoga : un montant de 120, payé par
+chèque](images/home/subscribe.png)
 
-## You know who still has to pay
+## Vous savez qui doit encore payer
 
-* **Payments stand out** Green is paid, red is not.
-* **Only what you are looking for** One activity, one member, one means of
-  payment, or unpaid subscriptions only.
-* **The total is worked out** It follows your search: here, what is left to
-  collect.
+* **Les paiements sautent aux yeux** En vert, c'est payé ; en rouge, non.
+* **Seulement ce que vous cherchez** Une activité, un adhérent, un moyen de
+  paiement, ou les souscriptions impayées.
+* **Le total est calculé** Il suit votre recherche. Ici, ce qu'il reste à
+  encaisser.
 
-![The five unpaid subscriptions, in red, with their total of
+![Les cinq souscriptions impayées, en rouge, avec leur total de
 660](images/home/unpaid.png)
 
-## Is it for you?
+## Est-ce pour vous ?
 
-### Workshops all year round
+### Des ateliers toute l'année
 
-Yoga on Monday, choir on Thursday: each has its price and its members.
+Yoga le lundi, chorale le jeudi : chacun a son tarif et ses inscrits.
 
-### A membership, plus options
+### Une cotisation, et des options
 
-The membership fee stays in the contributions of Galette. What each member adds
-is kept here.
+La cotisation reste dans les contributions de Galette. Ce que chacun prend en
+plus est noté ici.
 
-### For staff members
+### Pour le bureau
 
-Staff members and administrators manage everything. Members do not subscribe by
-themselves.
+Les membres du bureau et les administrateurs gèrent tout. Les adhérents ne
+s'inscrivent pas eux-mêmes.
 
-## Ready for the new season?
+## Prêt pour la nouvelle saison ?
 
-The plugin is free and open source. Download it with the button at the top of
-this page, then follow the documentation.
+Le plugin est libre et gratuit. Téléchargez-le avec le bouton en haut de cette
+page, puis suivez la documentation.
 
-**[Read the documentation](documentation.html)** [Ask a
+**[Lire la documentation](documentation.html)** [Poser une
 question](https://github.com/galette-plugins/plugin-activities/issues)
