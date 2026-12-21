@@ -1,67 +1,69 @@
 ---
 title: Dejavnosti Galette
-description: Who does what this season, and who has paid
+description: Kdo kaj počne v tej sezoni in kdo je že plačal
 ---
 
-Choir, yoga, pottery, theatre: list the activities of your association and their
-prices, then subscribe your members. No more spreadsheet for each workshop.
+Pevski zbor, joga, lončarstvo, gledališče: navedite dejavnosti svojega društva
+in njihove cene, nato pa nanje prijavite svoje člane. Nič več preglednic za
+vsako posamezno delavnico.
 
-![The subscriptions of an arts and leisure association: activity, member, dates
-and amount, in green when they are paid](images/home/subscriptions.png)
+![Prijave v društvu za umetnost in prosti čas: dejavnost, član, datumi in
+znesek; plačani vnosi so obarvani zeleno](images/home/subscriptions.png)
 
-## All your activities in one place
+## Vse vaše dejavnosti na enem mestu
 
-* **A price for each** It is suggested for every new subscription, and you can
-  change it for one member.
-* **With its type** A short code of three letters at most tells music from
-  sport.
-* **Linked to a group** Whoever subscribes to yoga joins the yoga group of
-  Galette. You can then write to the whole group.
+* **Cena za vsako dejavnost** Za vsako novo prijavo je predlagana cena, ki pa jo
+  lahko za posameznega člana tudi spremenite.
+* **Z določitvijo vrste** Kratka koda (največ tri črke) omogoča razlikovanje med
+  različnimi vrstami dejavnosti, npr. glasbenimi in športnimi.
+* **Povezava s skupino** Kdor se prijavi na jogo, postane del skupine za jogo v
+  programu Galette. Tako lahko nato pošljete sporočilo celotni skupini.
 
-![Six activities, from the choir to hiking, with their type, price and
-group](images/home/activities.png)
+![Šest dejavnosti, od pevskega zbora do pohodništva, z navedbo vrste, cene in
+skupine](images/home/activities.png)
 
-## Subscribe a member in a minute
+## Prijava člana v eni minuti
 
-* **From the list of members** A button next to each name opens the form,
-  already filled in with the member.
-* **For the whole season** You set the start and end dates of each subscription.
-* **No duplicates** Galette warns you when the member already has this activity.
+* **S seznama članov** Gumb ob vsakem imenu odpre obrazec, v katerem so podatki
+  o članu že izpolnjeni.
+* **Za celotno sezono** Za vsako prijavo določite datum začetka in konca.
+* **Brez podvajanja** Program Galette vas opozori, če je član na določeno
+  dejavnost že prijavljen.
 
-![The subscription of a member to yoga: the amount of 120, paid by
-check](images/home/subscribe.png)
+![Prijava člana na jogo: znesek 120, plačano s čekom](images/home/subscribe.png)
 
-## You know who still has to pay
+## Vedno veste, kdo še ni plačal
 
-* **Payments stand out** Green is paid, red is not.
-* **Only what you are looking for** One activity, one member, one means of
-  payment, or unpaid subscriptions only.
-* **The total is worked out** It follows your search: here, what is left to
-  collect.
+* **Jasno označena plačila** Zelena barva pomeni plačano, rdeča pa neplačano.
+* **Iskanje po meri** Iščete lahko po določeni dejavnosti, članu, načinu plačila
+  ali pa prikažete samo neplačane prijave.
+* **Samodejni izračun skupnega zneska** Seštevek se prilagaja vašemu iskanju – v
+  tem primeru prikazuje znesek, ki ga je treba še izterjati.
 
-![The five unpaid subscriptions, in red, with their total of
+![Pet neplačanih prijav (označenih rdeče) s skupnim zneskom
 660](images/home/unpaid.png)
 
-## Is it for you?
+## Je to prava rešitev za vas?
 
-### Workshops all year round
+### Delavnice skozi celo leto
 
-Yoga on Monday, choir on Thursday: each has its price and its members.
+Joga ob ponedeljkih, pevski zbor ob četrtkih – vsaka dejavnost ima svojo ceno in
+svoje člane.
 
-### A membership, plus options
+### Članstvo in dodatne možnosti
 
-The membership fee stays in the contributions of Galette. What each member adds
-is kept here.
+Članarina se obravnava v sklopu prispevkov v programu Galette, medtem ko se
+dodatne dejavnosti posameznih članov beležijo ločeno.
 
-### For staff members
+### Za osebje in upravitelje
 
-Staff members and administrators manage everything. Members do not subscribe by
-themselves.
+Vse urejajo člani osebja in upravitelji. Člani se na dejavnosti ne prijavljajo
+sami.
 
-## Ready for the new season?
+## Ste pripravljeni na novo sezono?
 
-The plugin is free and open source. Download it with the button at the top of
-this page, then follow the documentation.
+Vtičnik je brezplačen in odprtokoden. Prenesite ga z gumbom na vrhu te strani,
+nato pa sledite dokumentaciji.
 
-**[Read the documentation](documentation.html)** [Ask a
-question](https://github.com/galette-plugins/plugin-activities/issues)
+**[Preberite dokumentacijo](documentation.html)** [Postavite
+vprašanje](https://github.com/galette-plugins/plugin-activities/issues)
