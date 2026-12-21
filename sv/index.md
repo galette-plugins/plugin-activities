@@ -1,67 +1,64 @@
 ---
 title: Galette Activities
-description: Who does what this season, and who has paid
+description: Vem gör vad den här säsongen och vem har betalat?
 ---
 
-Choir, yoga, pottery, theatre: list the activities of your association and their
-prices, then subscribe your members. No more spreadsheet for each workshop.
+Körsång, yoga, keramik, teater: lista föreningens aktiviteter och priser och
+anmäl sedan medlemmarna. Inga fler kalkylblad för varje verkstad.
 
-![The subscriptions of an arts and leisure association: activity, member, dates
-and amount, in green when they are paid](images/home/subscriptions.png)
+![Anmälningarna i en konst- och fritidsförening med aktivitet, medlem, datum och
+belopp, i grönt när de är betalda](images/home/subscriptions.png)
 
-## All your activities in one place
+## Alla aktiviteter på ett ställe
 
-* **A price for each** It is suggested for every new subscription, and you can
-  change it for one member.
-* **With its type** A short code of three letters at most tells music from
-  sport.
-* **Linked to a group** Whoever subscribes to yoga joins the yoga group of
-  Galette. You can then write to the whole group.
+* **Ett pris för varje aktivitet** Det föreslås vid varje ny anmälan och kan
+  ändras för en enskild medlem.
+* **Med typ** En kort kod på högst tre bokstäver skiljer musik från idrott.
+* **Kopplad till en grupp** Den som anmäler sig till yoga går med i yogagruppen
+  i Galette. Sedan kan du skriva till hela gruppen.
 
-![Six activities, from the choir to hiking, with their type, price and
-group](images/home/activities.png)
+![Sex aktiviteter från körsång till vandring med typ, pris och
+grupp](images/home/activities.png)
 
-## Subscribe a member in a minute
+## Anmäl en medlem på en minut
 
-* **From the list of members** A button next to each name opens the form,
-  already filled in with the member.
-* **For the whole season** You set the start and end dates of each subscription.
-* **No duplicates** Galette warns you when the member already has this activity.
+* **Från medlemslistan** En knapp bredvid varje namn öppnar formuläret med
+  medlemmen redan ifylld.
+* **För hela säsongen** Du anger start- och slutdatum för varje anmälan.
+* **Inga dubbletter** Galette varnar om medlemmen redan har aktiviteten.
 
-![The subscription of a member to yoga: the amount of 120, paid by
+![En medlems yoga­anmälan med beloppet 120, betalt med
 check](images/home/subscribe.png)
 
-## You know who still has to pay
+## Du vet vem som ännu behöver betala
 
-* **Payments stand out** Green is paid, red is not.
-* **Only what you are looking for** One activity, one member, one means of
-  payment, or unpaid subscriptions only.
-* **The total is worked out** It follows your search: here, what is left to
-  collect.
+* **Betalningar syns tydligt** Grönt betyder betalt, rött obetalt.
+* **Bara det du söker** En aktivitet, en medlem, ett betalningssätt eller bara
+  obetalda anmälningar.
+* **Summan beräknas** Den följer sökningen och visar här vad som återstår att få
+  in.
 
-![The five unpaid subscriptions, in red, with their total of
-660](images/home/unpaid.png)
+![Fem obetalda anmälningar i rött med totalsumman 660](images/home/unpaid.png)
 
-## Is it for you?
+## Passar det er?
 
-### Workshops all year round
+### Verkstäder året runt
 
-Yoga on Monday, choir on Thursday: each has its price and its members.
+Yoga på måndagar, körsång på torsdagar: båda har sitt pris och sina medlemmar.
 
-### A membership, plus options
+### Medlemskap med tillval
 
-The membership fee stays in the contributions of Galette. What each member adds
-is kept here.
+Medlemsavgiften ligger kvar bland Galettes bidrag. Medlemmarnas tillval hanteras
+här.
 
-### For staff members
+### För personalen
 
-Staff members and administrators manage everything. Members do not subscribe by
-themselves.
+Personal och administratörer hanterar allt. Medlemmarna anmäler sig inte själva.
 
-## Ready for the new season?
+## Redo för den nya säsongen?
 
-The plugin is free and open source. Download it with the button at the top of
-this page, then follow the documentation.
+Insticksmodulen är fri programvara med öppen källkod. Hämta den med knappen
+överst på sidan och följ sedan dokumentationen.
 
-**[Read the documentation](documentation.html)** [Ask a
-question](https://github.com/galette-plugins/plugin-activities/issues)
+**[Läs dokumentationen](documentation.html)** [Ställ en
+fråga](https://github.com/galette-plugins/plugin-activities/issues)
