@@ -1,25 +1,25 @@
 ---
-title: Documentation
-description: Activities management
+title: Dokumentation
+description: Hantera aktiviteter
 ---
 
-This plugin was developed for [Association
-l'Aphyllanthe](https://www.aphyllanthe.fr/). It provides:
+Insticksmodulen utvecklades för [Association
+l'Aphyllanthe](https://www.aphyllanthe.fr/). Den ger
 
-* activities management,
-* subscriptions management.
+* aktivitetshantering,
+* anmälningshantering.
 
 ## Installation
 
-First of all, download the plugin:
+Hämta först insticksmodulen:
 
-* [Get latest Activities
-  plugin!](https://github.com/galette-plugins/plugin-activities/releases/latest)
-* [Get Activities plugin nightly
-  build!](https://galette.eu/download/plugins/galette-plugin-activities-dev.tar.bz2)
+* [Hämta senaste
+  Activities-insticksmodulen!](https://github.com/galette-plugins/plugin-activities/releases/latest)
+* [Hämta nattbygget av
+  Activities-insticksmodulen!](https://galette.eu/download/plugins/galette-plugin-activities-dev.tar.bz2)
 
-Extract the downloaded archive in Galette `plugins` directory. For example,
-under linux (replacing `{url}` and `{version}` with correct values):
+Packa upp det hämtade arkivet i Galettes katalog `plugins`. Under Linux kan du
+till exempel göra så här och ersätta `{url}` och `{version}` med rätt värden:
 
 ```bash
 $ cd /var/www/html/galette/plugins
@@ -27,10 +27,10 @@ $ wget {url}
 $ tar xjvf galette-plugin-activities-{version}.tar.bz2
 ```
 
-## Database initialisation
+## Initiera databasen
 
-In order to work, this plugin requires several tables in the database. See
-[Galette plugins management
-interface](https://doc.galette.eu/en/master/plugins/index.html#plugins-managment).
+Insticksmodulen behöver flera tabeller i databasen för att fungera. Se [Galettes
+gränssnitt för
+insticksmoduler](https://doc.galette.eu/en/master/plugins/index.html#plugins-managment).
 
-And this is finished; Activities plugin is installed :)
+Klart, Activities-insticksmodulen är installerad :)
