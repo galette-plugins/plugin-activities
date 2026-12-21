@@ -8,14 +8,17 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: translations@galette.eu\n"
 "POT-Creation-Date: 2026-09-30 08:32+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-12-21 09:43+0000\n"
+"Last-Translator: Daniel Nylander "
+"<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Swedish <https://hosted.weblate.org/projects/galette/plugins-"
+"activities/sv/>\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: ../lib/GaletteActivities/Entity/Subscription.php:112
 msgid "Activity is mandatory"
@@ -74,7 +77,7 @@ msgstr ""
 
 #: ../lib/GaletteActivities/Entity/Subscription.php:511
 msgid "Member"
-msgstr ""
+msgstr "Medlem"
 
 #: ../lib/GaletteActivities/Entity/Subscription.php:515
 msgid "Is paid"
@@ -152,7 +155,7 @@ msgstr ""
 #: ../lib/GaletteActivities/Entity/Activity.php:308
 #: ../templates/default/activities.html.twig:39 ../templates/default/activities.html.twig:67
 msgid "Price"
-msgstr ""
+msgstr "Pris"
 
 #: ../lib/GaletteActivities/Entity/Activity.php:312
 #: ../templates/default/activities.html.twig:39 ../templates/default/activities.html.twig:69
@@ -198,7 +201,7 @@ msgstr ""
 
 #: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:104
 msgid "Activities management"
-msgstr ""
+msgstr "Hantera aktiviteter"
 
 #: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:191
 msgid "New activity has been successfully added."
@@ -229,7 +232,7 @@ msgstr[1] ""
 #: ../lib/GaletteActivities/PluginGaletteActivities.php:51
 #: ../lib/GaletteActivities/PluginGaletteActivities.php:55
 msgid "Activities"
-msgstr ""
+msgstr "Aktiviteter"
 
 #: ../lib/GaletteActivities/PluginGaletteActivities.php:62
 msgid "Subscriptions"
