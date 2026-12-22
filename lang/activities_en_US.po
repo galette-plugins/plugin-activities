@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: translations@galette.eu\n"
-"POT-Creation-Date: 2026-09-30 08:32+0200\n"
-"PO-Revision-Date: 2026-09-30 08:32+0200\n"
+"POT-Creation-Date: 2026-12-22 14:11+0100\n"
+"PO-Revision-Date: 2026-12-22 14:11+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: en_US\n"
@@ -17,310 +17,306 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: ../lib/GaletteActivities/Entity/Subscription.php:112
-msgid "Activity is mandatory"
-msgstr "Activity is mandatory"
-
 #. TRANS: %1$s is the activity ID
-#: ../lib/GaletteActivities/Entity/Subscription.php:119
-#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:57
+#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:75
+#: ../lib/GaletteActivities/Entity/Subscription.php:125
 #, php-format
 msgid "No activity #%1$s."
 msgstr "No activity #%1$s."
 
-#: ../lib/GaletteActivities/Entity/Subscription.php:141
-msgid "Amount must be a number."
-msgstr "Amount must be a number."
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:161
-msgid "Member is mandatory"
-msgstr "Member is mandatory"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:177
-msgid "Subscription date is mandatory"
-msgstr "Subscription date is mandatory"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:183
-msgid "End date is mandatory"
-msgstr "End date is mandatory"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:192
-msgid "End date must not be before subscription date."
-msgstr "End date must not be before subscription date."
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:196
-msgid "Subscription already exists for this member and activity"
-msgstr "Subscription already exists for this member and activity"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:248
-msgid "Fail to add new subscription."
-msgstr "Fail to add new subscription."
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:257
-msgid "Subscription added"
-msgstr "Subscription added"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:273
-msgid "Subscription updated"
-msgstr "Subscription updated"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:507
-#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:142
-#: ../templates/default/subscriptions.html.twig:39
-#: ../templates/default/subscriptions.html.twig:76
-#: ../templates/default/subscription.html.twig:46
-msgid "Activity"
-msgstr "Activity"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:511
-msgid "Member"
-msgstr "Member"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:515
-msgid "Is paid"
-msgstr "Is paid"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:519
-#: ../templates/default/subscriptions.html.twig:39
-#: ../templates/default/subscriptions.html.twig:201
-#: ../templates/default/subscription.html.twig:75
-msgid "Amount"
-msgstr "Amount"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:523
-msgid "Payment method"
-msgstr "Payment method"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:527
-#: ../lib/GaletteActivities/Entity/Activity.php:316
-#: ../templates/default/subscription.html.twig:19
-#: ../templates/default/activities.html.twig:39
-#: ../templates/default/activities.html.twig:68
-msgid "Creation date"
-msgstr "Creation date"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:531
-#: ../templates/default/subscriptions.html.twig:39
-#: ../templates/default/subscriptions.html.twig:199
-#: ../templates/default/subscription.html.twig:26
-msgid "Subscription date"
-msgstr "Subscription date"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:539
-#: ../lib/GaletteActivities/Entity/Activity.php:320
-#: ../templates/default/subscription.html.twig:61
-msgid "Comment"
-msgstr "Comment"
-
-#: ../lib/GaletteActivities/Entity/Activity.php:97
-msgid "Name is mandatory"
-msgstr "Name is mandatory"
-
-#: ../lib/GaletteActivities/Entity/Activity.php:99
-msgid "Name is too long"
-msgstr "Name is too long"
-
-#: ../lib/GaletteActivities/Entity/Activity.php:106
-msgid "Type is too long"
-msgstr "Type is too long"
-
-#: ../lib/GaletteActivities/Entity/Activity.php:121
-msgid "Price must be a number."
-msgstr "Price must be a number."
-
-#: ../lib/GaletteActivities/Entity/Activity.php:171
-msgid "Fail to add new activity."
-msgstr "Fail to add new activity."
-
-#: ../lib/GaletteActivities/Entity/Activity.php:180
-msgid "Activity added"
-msgstr "Activity added"
-
-#: ../lib/GaletteActivities/Entity/Activity.php:196
-msgid "Activity updated"
-msgstr "Activity updated"
-
-#: ../lib/GaletteActivities/Entity/Activity.php:300
-#: ../templates/default/activities.html.twig:39
-msgid "Name"
-msgstr "Name"
-
-#: ../lib/GaletteActivities/Entity/Activity.php:304
-#: ../templates/default/activities.html.twig:39
-#: ../templates/default/activities.html.twig:66
-msgid "Type"
-msgstr "Type"
-
-#: ../lib/GaletteActivities/Entity/Activity.php:308
-#: ../templates/default/activities.html.twig:39
-#: ../templates/default/activities.html.twig:67
-msgid "Price"
-msgstr "Price"
-
-#: ../lib/GaletteActivities/Entity/Activity.php:312
-#: ../templates/default/activities.html.twig:39
-#: ../templates/default/activities.html.twig:69
-msgid "Group"
-msgstr "Group"
-
-#. TRANS: %1$s is the subscription ID
-#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:60
-#, php-format
-msgid "No subscription #%1$s."
-msgstr "No subscription #%1$s."
-
-#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:131
-msgid "Subscriptions management"
-msgstr "Subscriptions management"
-
-#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:210
-#: ../templates/default/subscriptions.html.twig:109
-msgid "Subscription"
-msgstr "Subscription"
-
-#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:289
-msgid "Do not forget to store the subscription"
-msgstr "Do not forget to store the subscription"
-
-#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:298
-msgid "New subscription has been successfully added."
-msgstr "New subscription has been successfully added."
-
-#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:299
-msgid "Subscription has been modified."
-msgstr "Subscription has been modified."
-
-#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:300
-msgid "An error occurred while storing the subscription."
-msgstr "An error occurred while storing the subscription."
-
-#. TRANS: %1$s is the member name, %2$s the activity name.
-#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:383
-#, php-format
-msgid "Remove subscription for %1$s on %2$s"
-msgstr "Remove subscription for %1$s on %2$s"
-
-#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:104
+#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:135
 msgid "Activities management"
 msgstr "Activities management"
 
-#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:191
+#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:178
+#: ../lib/GaletteActivities/Entity/Subscription.php:529
+#: ../templates/default/subscription.html.twig:46
+#: ../templates/default/subscriptions.html.twig:41
+#: ../templates/default/subscriptions.html.twig:78
+msgid "Activity"
+msgstr "Activity"
+
+#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:179
+#: ../templates/default/activities.html.twig:35
+msgid "New activity"
+msgstr "New activity"
+
+#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:227
 msgid "New activity has been successfully added."
 msgstr "New activity has been successfully added."
 
-#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:192
+#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:228
 msgid "Activity has been modified."
 msgstr "Activity has been modified."
 
-#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:193
+#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:229
 msgid "An error occurred while storing the activity."
 msgstr "An error occurred while storing the activity."
 
 #. TRANS %1$s is activity name
-#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:258
+#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:294
 #, php-format
 msgid "Remove activity %1$s"
 msgstr "Remove activity %1$s"
 
 #. TRANS: %1$s is the number of subscriptions
-#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:281
+#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:317
 #, php-format
 msgid "%1$s subscription to this activity will be removed as well."
 msgid_plural "%1$s subscriptions to this activity will be removed as well."
 msgstr[0] "%1$s subscription to this activity will be removed as well."
 msgstr[1] "%1$s subscriptions to this activity will be removed as well."
 
-#: ../lib/GaletteActivities/PluginGaletteActivities.php:51
-#: ../lib/GaletteActivities/PluginGaletteActivities.php:55
+#. TRANS: %1$s is the subscription ID
+#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:78
+#, php-format
+msgid "No subscription #%1$s."
+msgstr "No subscription #%1$s."
+
+#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:158
+msgid "Subscriptions management"
+msgstr "Subscriptions management"
+
+#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:242
+#: ../templates/default/subscriptions.html.twig:111
+msgid "Subscription"
+msgstr "Subscription"
+
+#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:243
+#: ../templates/default/subscriptions.html.twig:35
+msgid "New subscription"
+msgstr "New subscription"
+
+#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:322
+msgid "Do not forget to store the subscription"
+msgstr "Do not forget to store the subscription"
+
+#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:331
+msgid "New subscription has been successfully added."
+msgstr "New subscription has been successfully added."
+
+#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:332
+msgid "Subscription has been modified."
+msgstr "Subscription has been modified."
+
+#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:333
+msgid "An error occurred while storing the subscription."
+msgstr "An error occurred while storing the subscription."
+
+#. TRANS: %1$s is the member name, %2$s the activity name.
+#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:416
+#, php-format
+msgid "Remove subscription for %1$s on %2$s"
+msgstr "Remove subscription for %1$s on %2$s"
+
+#: ../lib/GaletteActivities/Entity/Activity.php:104
+msgid "Name is mandatory"
+msgstr "Name is mandatory"
+
+#: ../lib/GaletteActivities/Entity/Activity.php:106
+msgid "Name is too long"
+msgstr "Name is too long"
+
+#: ../lib/GaletteActivities/Entity/Activity.php:113
+msgid "Type is too long"
+msgstr "Type is too long"
+
+#: ../lib/GaletteActivities/Entity/Activity.php:170
+msgid "Fail to add new activity."
+msgstr "Fail to add new activity."
+
+#: ../lib/GaletteActivities/Entity/Activity.php:179
+msgid "Activity added"
+msgstr "Activity added"
+
+#: ../lib/GaletteActivities/Entity/Activity.php:195
+msgid "Activity updated"
+msgstr "Activity updated"
+
+#: ../lib/GaletteActivities/Entity/Activity.php:218
+msgid "Price must be a number."
+msgstr "Price must be a number."
+
+#: ../lib/GaletteActivities/Entity/Activity.php:325
+#: ../templates/default/activities.html.twig:41
+msgid "Name"
+msgstr "Name"
+
+#: ../lib/GaletteActivities/Entity/Activity.php:329
+#: ../templates/default/activities.html.twig:41
+#: ../templates/default/activities.html.twig:72
+msgid "Type"
+msgstr "Type"
+
+#: ../lib/GaletteActivities/Entity/Activity.php:333
+#: ../templates/default/activities.html.twig:41
+#: ../templates/default/activities.html.twig:73
+msgid "Price"
+msgstr "Price"
+
+#: ../lib/GaletteActivities/Entity/Activity.php:337
+#: ../templates/default/activities.html.twig:41
+#: ../templates/default/activities.html.twig:75
+msgid "Group"
+msgstr "Group"
+
+#: ../lib/GaletteActivities/Entity/Activity.php:341
+#: ../lib/GaletteActivities/Entity/Subscription.php:549
+#: ../templates/default/activities.html.twig:41
+#: ../templates/default/activities.html.twig:74
+#: ../templates/default/subscription.html.twig:19
+msgid "Creation date"
+msgstr "Creation date"
+
+#: ../lib/GaletteActivities/Entity/Activity.php:345
+#: ../lib/GaletteActivities/Entity/Subscription.php:561
+#: ../templates/default/subscription.html.twig:61
+msgid "Comment"
+msgstr "Comment"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:118
+msgid "Activity is mandatory"
+msgstr "Activity is mandatory"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:148
+msgid "Amount must be a number."
+msgstr "Amount must be a number."
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:168
+msgid "Member is mandatory"
+msgstr "Member is mandatory"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:184
+msgid "Subscription date is mandatory"
+msgstr "Subscription date is mandatory"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:190
+msgid "End date is mandatory"
+msgstr "End date is mandatory"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:199
+msgid "End date must not be before subscription date."
+msgstr "End date must not be before subscription date."
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:203
+msgid "Subscription already exists for this member and activity"
+msgstr "Subscription already exists for this member and activity"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:255
+msgid "Fail to add new subscription."
+msgstr "Fail to add new subscription."
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:264
+msgid "Subscription added"
+msgstr "Subscription added"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:280
+msgid "Subscription updated"
+msgstr "Subscription updated"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:533
+msgid "Member"
+msgstr "Member"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:537
+msgid "Is paid"
+msgstr "Is paid"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:541
+#: ../templates/default/subscription.html.twig:74
+#: ../templates/default/subscriptions.html.twig:41
+#: ../templates/default/subscriptions.html.twig:207
+msgid "Amount"
+msgstr "Amount"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:545
+msgid "Payment method"
+msgstr "Payment method"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:553
+#: ../templates/default/subscription.html.twig:26
+#: ../templates/default/subscriptions.html.twig:41
+#: ../templates/default/subscriptions.html.twig:205
+msgid "Subscription date"
+msgstr "Subscription date"
+
+#: ../lib/GaletteActivities/PluginGaletteActivities.php:56
+msgid "See activities and subscriptions"
+msgstr "See activities and subscriptions"
+
+#: ../lib/GaletteActivities/PluginGaletteActivities.php:62
+msgid "Create and edit activities"
+msgstr "Create and edit activities"
+
+#: ../lib/GaletteActivities/PluginGaletteActivities.php:68
+msgid "Remove activities"
+msgstr "Remove activities"
+
+#: ../lib/GaletteActivities/PluginGaletteActivities.php:74
+msgid "Create and edit subscriptions"
+msgstr "Create and edit subscriptions"
+
+#: ../lib/GaletteActivities/PluginGaletteActivities.php:80
+msgid "Remove subscriptions"
+msgstr "Remove subscriptions"
+
+#: ../lib/GaletteActivities/PluginGaletteActivities.php:98
+#: ../lib/GaletteActivities/PluginGaletteActivities.php:102
 msgid "Activities"
 msgstr "Activities"
 
-#: ../lib/GaletteActivities/PluginGaletteActivities.php:62
+#: ../lib/GaletteActivities/PluginGaletteActivities.php:109
 msgid "Subscriptions"
 msgstr "Subscriptions"
 
 #. TRANS: %1$s is the member name
-#: ../lib/GaletteActivities/PluginGaletteActivities.php:102
+#: ../lib/GaletteActivities/PluginGaletteActivities.php:149
 #, php-format
 msgid "New subscription for %1$s"
 msgstr "New subscription for %1$s"
 
-#: ../templates/default/subscriptions.html.twig:19
+#: ../templates/default/activities.html.twig:19
 #, php-format
-msgid "%1$s subscription"
-msgid_plural "%1$s subscriptions"
-msgstr[0] "%1$s subscription"
-msgstr[1] "%1$s subscriptions"
+msgid "%1$s activity"
+msgid_plural "%1$s activities"
+msgstr[0] "%1$s activity"
+msgstr[1] "%1$s activities"
 
-#: ../templates/default/subscriptions.html.twig:34
-msgid "New subscription"
-msgstr "New subscription"
-
-#: ../templates/default/subscriptions.html.twig:39
-#: ../templates/default/subscriptions.html.twig:200
-#: ../templates/default/subscription.html.twig:33
-msgid "End date"
-msgstr "End date"
-
-#: ../templates/default/subscriptions.html.twig:39
-#: ../templates/default/subscriptions.html.twig:146
-#: ../templates/default/subscriptions.html.twig:202
-#: ../templates/default/subscriptions.html.twig:203
-#: ../templates/default/subscriptions.html.twig:206
-#: ../templates/default/subscription.html.twig:92
-msgid "Paid"
-msgstr "Paid"
-
-#: ../templates/default/subscriptions.html.twig:78
-msgid "All activities"
-msgstr "All activities"
-
-#: ../templates/default/subscriptions.html.twig:89
-msgid "Search or pick a member"
-msgstr "Search or pick a member"
-
-#: ../templates/default/subscriptions.html.twig:97
-msgid "All payment types"
-msgstr "All payment types"
-
-#: ../templates/default/subscriptions.html.twig:105
-msgid "Date type"
-msgstr "Date type"
-
-#: ../templates/default/subscriptions.html.twig:107
-msgid "Creation"
-msgstr "Creation"
-
-#: ../templates/default/subscriptions.html.twig:136
-msgid "Paid subscription:"
-msgstr "Paid subscription:"
-
-#: ../templates/default/subscriptions.html.twig:152
-#: ../templates/default/subscriptions.html.twig:203
-#: ../templates/default/subscriptions.html.twig:208
-msgid "Not paid"
-msgstr "Not paid"
-
-#: ../templates/default/subscriptions.html.twig:177
+#: ../templates/default/activities.html.twig:79
 #, php-format
-msgid "Found subscriptions total %1$s"
-msgstr "Found subscriptions total %1$s"
+msgid "%1$s: edit information"
+msgstr "%1$s: edit information"
 
-#: ../templates/default/subscriptions.html.twig:215
-msgid "Edit subscription"
-msgstr "Edit subscription"
+#: ../templates/default/activities.html.twig:91
+#, php-format
+msgid "%1$s: remove from database"
+msgstr "%1$s: remove from database"
 
-#: ../templates/default/subscriptions.html.twig:229
-msgid "Remove from database"
-msgstr "Remove from database"
+#: ../templates/default/activities.html.twig:110
+msgid "No activity has been found"
+msgstr "No activity has been found"
 
-#: ../templates/default/subscriptions.html.twig:248
-msgid "No subscription has been found"
-msgstr "No subscription has been found"
+#: ../templates/default/activity.html.twig:14
+msgid "General information"
+msgstr "General information"
+
+#: ../templates/default/activity.html.twig:46
+msgid "Attach to group"
+msgstr "Attach to group"
+
+#: ../templates/default/activity.html.twig:46
+msgid "Subscribed members join this group, and are never removed from it."
+msgstr "Subscribed members join this group, and are never removed from it."
 
 #: ../templates/default/subscription.html.twig:14
 msgid "Subscription information"
 msgstr "Subscription information"
+
+#: ../templates/default/subscription.html.twig:33
+#: ../templates/default/subscriptions.html.twig:41
+#: ../templates/default/subscriptions.html.twig:206
+msgid "End date"
+msgstr "End date"
 
 #: ../templates/default/subscription.html.twig:38
 msgid "Select an activity"
@@ -330,39 +326,65 @@ msgstr "Select an activity"
 msgid "Financial information"
 msgstr "Financial information"
 
-#: ../templates/default/activity.html.twig:14
-msgid "General information"
-msgstr "General information"
+#: ../templates/default/subscription.html.twig:89
+#: ../templates/default/subscriptions.html.twig:41
+#: ../templates/default/subscriptions.html.twig:148
+#: ../templates/default/subscriptions.html.twig:208
+#: ../templates/default/subscriptions.html.twig:209
+#: ../templates/default/subscriptions.html.twig:212
+msgid "Paid"
+msgstr "Paid"
 
-#: ../templates/default/activity.html.twig:49
-msgid "Attach to group"
-msgstr "Attach to group"
-
-#: ../templates/default/activity.html.twig:49
-msgid "Subscribed members join this group, and are never removed from it."
-msgstr "Subscribed members join this group, and are never removed from it."
-
-#: ../templates/default/activities.html.twig:19
+#: ../templates/default/subscriptions.html.twig:19
 #, php-format
-msgid "%1$s activity"
-msgid_plural "%1$s activities"
-msgstr[0] "%1$s activity"
-msgstr[1] "%1$s activities"
+msgid "%1$s subscription"
+msgid_plural "%1$s subscriptions"
+msgstr[0] "%1$s subscription"
+msgstr[1] "%1$s subscriptions"
 
-#: ../templates/default/activities.html.twig:34
-msgid "New activity"
-msgstr "New activity"
+#: ../templates/default/subscriptions.html.twig:80
+msgid "All activities"
+msgstr "All activities"
 
-#: ../templates/default/activities.html.twig:71
+#: ../templates/default/subscriptions.html.twig:91
+msgid "Search or pick a member"
+msgstr "Search or pick a member"
+
+#: ../templates/default/subscriptions.html.twig:99
+msgid "All payment types"
+msgstr "All payment types"
+
+#: ../templates/default/subscriptions.html.twig:107
+msgid "Date type"
+msgstr "Date type"
+
+#: ../templates/default/subscriptions.html.twig:109
+msgid "Creation"
+msgstr "Creation"
+
+#: ../templates/default/subscriptions.html.twig:138
+msgid "Paid subscription:"
+msgstr "Paid subscription:"
+
+#: ../templates/default/subscriptions.html.twig:154
+#: ../templates/default/subscriptions.html.twig:209
+#: ../templates/default/subscriptions.html.twig:214
+msgid "Not paid"
+msgstr "Not paid"
+
+#: ../templates/default/subscriptions.html.twig:179
 #, php-format
-msgid "%1$s: edit information"
-msgstr "%1$s: edit information"
+msgid "Found subscriptions total %1$s"
+msgstr "Found subscriptions total %1$s"
 
-#: ../templates/default/activities.html.twig:76
-#, php-format
-msgid "%1$s: remove from database"
-msgstr "%1$s: remove from database"
+#: ../templates/default/subscriptions.html.twig:221
+msgid "Edit subscription"
+msgstr "Edit subscription"
 
-#: ../templates/default/activities.html.twig:98
-msgid "No activity has been found"
-msgstr "No activity has been found"
+#: ../templates/default/subscriptions.html.twig:235
+msgid "Remove from database"
+msgstr "Remove from database"
+
+#: ../templates/default/subscriptions.html.twig:254
+msgid "No subscription has been found"
+msgstr "No subscription has been found"
