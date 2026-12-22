@@ -4,13 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-.subscription-notpaid {
-    background-color: #FFDDDD!important;
-    vertical-align: top;
-}
-
+.subscription-notpaid,
 .subscription-paid {
-    background-color: #DDFFDD!important;
     vertical-align: top;
 }
-
