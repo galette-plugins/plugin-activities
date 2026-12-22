@@ -185,7 +185,8 @@
 {% block body %}
     {% for ordre, subscription in subscriptions_list %}
         {% set rclass = subscription.getRowClass() %}
-                <tr>
+                {# colors of core lists states, they follow the theme #}
+                <tr class="{{ subscription.isPaid() ? 'cotis-ok' : 'cotis-late' }}">
                     <td class="{{ rclass }} right collapsing" data-scope="id">
                         {{ subscription.getId() }}
                     </td>

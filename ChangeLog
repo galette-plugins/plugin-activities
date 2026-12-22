@@ -4,6 +4,7 @@
 - Amounts displayed with the currency set in Galette, and checked against its decimals
 - Fix subscriptions list sort from columns headers
 - Fix database update on MariaDB 12, when plugin was installed before 1.2.0
+- Subscriptions list follows the colors of the theme, dark mode included
 
 * 2026-11-10 - 1.2.1
 - Display groups full names in groups dropdown
