@@ -78,7 +78,8 @@
                 {% if can('activities:edit') %}
                     {% set actions = actions|merge([
                         {
-                            'label': _T("%1$s: edit information", "activities")|replace({"%1$s": activity.getName()}),
+                            'label': _T("Edit"),
+                            'title': _T("%1$s: edit information", "activities")|replace({"%1$s": activity.getName()}),
                             'route': {
                                 'name': 'activities_activity_edit',
                                 'args': {'id': aid}
@@ -90,7 +91,8 @@
                 {% if can('activities:remove') %}
                     {% set actions = actions|merge([
                         {
-                            'label': _T("%1$s: remove from database", "activities")|replace({"%1$s": activity.getName()}),
+                            'label': _T("Delete"),
+                            'title': _T("%1$s: remove from database", "activities")|replace({"%1$s": activity.getName()}),
                             'route': {
                                 'name': 'activities_remove_activity',
                                 'args': {'id': aid}
@@ -101,9 +103,12 @@
                     ]) %}
                 {% endif %}
 
+                {% set row_actions %}
                 {% for action in actions %}
-                    {{ macros.drawListAction(action.label, action.route, action.icon, action.extra_class|default('')) }}
+                    {{ macros.drawListAction(action.label, action.route, action.icon, action.extra_class|default(''), action.title) }}
                 {% endfor %}
+                {% endset %}
+                {% include "elements/row_actions.html.twig" with {items: row_actions, label: _T("Actions for %1$s")|format(activity.getName())} %}
             </td>
         </tr>
     {% else %}

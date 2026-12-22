@@ -221,7 +221,8 @@
             {% if can('activities:subscription-edit') %}
                 {% set actions = actions|merge([
                     {
-                        'label': _T("Edit subscription", "activities"),
+                        'label': _T("Edit"),
+                        'title': _T("Edit subscription", "activities"),
                         'route': {
                         'name': 'activities_subscription_edit',
                             'args': {'id': bid}
@@ -235,7 +236,8 @@
             {% if can('activities:subscription-remove') %}
                 {% set actions = actions|merge([
                     {
-                        'label': _T("Remove from database", "activities"),
+                        'label': _T("Delete"),
+                        'title': _T("Remove from database", "activities"),
                         'route': {
                         'name': 'activities_remove_subscription',
                             'args': {'id': bid}
@@ -246,9 +248,12 @@
                 ]) %}
             {% endif %}
 
+            {% set row_actions %}
             {% for action in actions %}
-                {{ macros.drawListAction(action.label, action.route, action.icon, action.extra_class|default('')) }}
+                {{ macros.drawListAction(action.label, action.route, action.icon, action.extra_class|default(''), action.title) }}
             {% endfor %}
+            {% endset %}
+            {% include "elements/row_actions.html.twig" with {items: row_actions, label: _T("Actions for %1$s")|format('#' ~ bid)} %}
                     </td>
                 </tr>
     {% else %}
