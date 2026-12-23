@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: translations@galette.eu\n"
-"POT-Creation-Date: 2026-09-30 08:32+0200\n"
+"POT-Creation-Date: 2026-12-22 14:11+0100\n"
 "PO-Revision-Date: 2026-09-03 10:59+0000\n"
 "Last-Translator: Johan Cwiklinski <trasher@x-tnd.be>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/galette/plugins-"
@@ -19,329 +19,262 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2026.9\n"
 
-#: ../lib/GaletteActivities/Entity/Subscription.php:112
-msgid "Activity is mandatory"
-msgstr "செயல்பாடு கட்டாயமாகும்"
-
 #. TRANS: %1$s is the activity ID
-#: ../lib/GaletteActivities/Entity/Subscription.php:119
-#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:57
+#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:75
+#: ../lib/GaletteActivities/Entity/Subscription.php:125
 #, php-format
 msgid "No activity #%1$s."
 msgstr ""
 
-#: ../lib/GaletteActivities/Entity/Subscription.php:141
-msgid "Amount must be a number."
-msgstr ""
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:161
-msgid "Member is mandatory"
-msgstr ""
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:177
-msgid "Subscription date is mandatory"
-msgstr "சந்தா தேதி கட்டாயமாகும்"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:183
-msgid "End date is mandatory"
-msgstr "இறுதி தேதி கட்டாயமாகும்"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:192
-msgid "End date must not be before subscription date."
-msgstr ""
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:196
-msgid "Subscription already exists for this member and activity"
-msgstr "இந்த உறுப்பினர் மற்றும் செயல்பாட்டிற்கு சந்தா ஏற்கனவே உள்ளது"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:248
-msgid "Fail to add new subscription."
-msgstr "புதிய சந்தாவைச் சேர்க்கத் தவறியது."
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:257
-msgid "Subscription added"
-msgstr "சந்தா சேர்க்கப்பட்டது"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:273
-msgid "Subscription updated"
-msgstr "சந்தா புதுப்பிக்கப்பட்டது"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:507
-#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:142
-#: ../templates/default/subscriptions.html.twig:39
-#: ../templates/default/subscriptions.html.twig:76
-#: ../templates/default/subscription.html.twig:46
-msgid "Activity"
-msgstr ""
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:511
-msgid "Member"
-msgstr "உறுப்பினர்"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:515
-msgid "Is paid"
-msgstr "செலுத்தப்படுகிறது"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:519
-#: ../templates/default/subscriptions.html.twig:39
-#: ../templates/default/subscriptions.html.twig:201
-#: ../templates/default/subscription.html.twig:75
-msgid "Amount"
-msgstr "தொகை"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:523
-msgid "Payment method"
-msgstr "கட்டண முறை"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:527
-#: ../lib/GaletteActivities/Entity/Activity.php:316
-#: ../templates/default/subscription.html.twig:19
-#: ../templates/default/activities.html.twig:39
-#: ../templates/default/activities.html.twig:68
-msgid "Creation date"
-msgstr ""
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:531
-#: ../templates/default/subscriptions.html.twig:39
-#: ../templates/default/subscriptions.html.twig:199
-#: ../templates/default/subscription.html.twig:26
-msgid "Subscription date"
-msgstr "சந்தா தேதி"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:539
-#: ../lib/GaletteActivities/Entity/Activity.php:320
-#: ../templates/default/subscription.html.twig:61
-msgid "Comment"
-msgstr "கருத்து"
-
-#: ../lib/GaletteActivities/Entity/Activity.php:97
-msgid "Name is mandatory"
-msgstr ""
-
-#: ../lib/GaletteActivities/Entity/Activity.php:99
-msgid "Name is too long"
-msgstr ""
-
-#: ../lib/GaletteActivities/Entity/Activity.php:106
-msgid "Type is too long"
-msgstr "வகை மிக நீளமானது"
-
-#: ../lib/GaletteActivities/Entity/Activity.php:121
-msgid "Price must be a number."
-msgstr ""
-
-#: ../lib/GaletteActivities/Entity/Activity.php:171
-msgid "Fail to add new activity."
-msgstr ""
-
-#: ../lib/GaletteActivities/Entity/Activity.php:180
-msgid "Activity added"
-msgstr ""
-
-#: ../lib/GaletteActivities/Entity/Activity.php:196
-msgid "Activity updated"
-msgstr ""
-
-#: ../lib/GaletteActivities/Entity/Activity.php:300
-#: ../templates/default/activities.html.twig:39
-msgid "Name"
-msgstr "பெயர்"
-
-#: ../lib/GaletteActivities/Entity/Activity.php:304
-#: ../templates/default/activities.html.twig:39
-#: ../templates/default/activities.html.twig:66
-msgid "Type"
-msgstr "வகை"
-
-#: ../lib/GaletteActivities/Entity/Activity.php:308
-#: ../templates/default/activities.html.twig:39
-#: ../templates/default/activities.html.twig:67
-msgid "Price"
-msgstr ""
-
-#: ../lib/GaletteActivities/Entity/Activity.php:312
-#: ../templates/default/activities.html.twig:39
-#: ../templates/default/activities.html.twig:69
-msgid "Group"
-msgstr "குழு"
-
-#. TRANS: %1$s is the subscription ID
-#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:60
-#, php-format
-msgid "No subscription #%1$s."
-msgstr ""
-
-#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:131
-msgid "Subscriptions management"
-msgstr "சந்தா மேலாண்மை"
-
-#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:210
-#: ../templates/default/subscriptions.html.twig:109
-msgid "Subscription"
-msgstr "சந்தா"
-
-#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:289
-msgid "Do not forget to store the subscription"
-msgstr "சந்தாவை சேமிக்க மறக்காதீர்கள்"
-
-#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:298
-msgid "New subscription has been successfully added."
-msgstr "புதிய சந்தா வெற்றிகரமாக சேர்க்கப்பட்டுள்ளது."
-
-#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:299
-msgid "Subscription has been modified."
-msgstr "சந்தா மாற்றியமைக்கப்பட்டுள்ளது."
-
-#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:300
-msgid "An error occurred while storing the subscription."
-msgstr "சந்தாவை சேமிக்கும் போது பிழை ஏற்பட்டது."
-
-#. TRANS: %1$s is the member name, %2$s the activity name.
-#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:383
-#, php-format
-msgid "Remove subscription for %1$s on %2$s"
-msgstr "%2$s இல் %1$s க்கான சந்தாவை அகற்று"
-
-#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:104
+#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:135
 msgid "Activities management"
 msgstr "செயல்பாடுகள் மேலாண்மை"
 
-#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:191
+#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:178
+#: ../lib/GaletteActivities/Entity/Subscription.php:529
+#: ../templates/default/subscription.html.twig:46
+#: ../templates/default/subscriptions.html.twig:41
+#: ../templates/default/subscriptions.html.twig:78
+msgid "Activity"
+msgstr ""
+
+#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:179
+#: ../templates/default/activities.html.twig:35
+msgid "New activity"
+msgstr ""
+
+#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:227
 msgid "New activity has been successfully added."
 msgstr ""
 
-#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:192
+#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:228
 msgid "Activity has been modified."
 msgstr ""
 
-#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:193
+#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:229
 msgid "An error occurred while storing the activity."
 msgstr ""
 
 #. TRANS %1$s is activity name
-#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:258
+#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:294
 #, php-format
 msgid "Remove activity %1$s"
 msgstr ""
 
 #. TRANS: %1$s is the number of subscriptions
-#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:281
+#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:317
 #, php-format
 msgid "%1$s subscription to this activity will be removed as well."
 msgid_plural "%1$s subscriptions to this activity will be removed as well."
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../lib/GaletteActivities/PluginGaletteActivities.php:51
-#: ../lib/GaletteActivities/PluginGaletteActivities.php:55
+#. TRANS: %1$s is the subscription ID
+#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:78
+#, php-format
+msgid "No subscription #%1$s."
+msgstr ""
+
+#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:158
+msgid "Subscriptions management"
+msgstr "சந்தா மேலாண்மை"
+
+#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:242
+#: ../templates/default/subscriptions.html.twig:111
+msgid "Subscription"
+msgstr "சந்தா"
+
+#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:243
+#: ../templates/default/subscriptions.html.twig:35
+msgid "New subscription"
+msgstr "புதிய சந்தா"
+
+#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:322
+msgid "Do not forget to store the subscription"
+msgstr "சந்தாவை சேமிக்க மறக்காதீர்கள்"
+
+#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:331
+msgid "New subscription has been successfully added."
+msgstr "புதிய சந்தா வெற்றிகரமாக சேர்க்கப்பட்டுள்ளது."
+
+#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:332
+msgid "Subscription has been modified."
+msgstr "சந்தா மாற்றியமைக்கப்பட்டுள்ளது."
+
+#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:333
+msgid "An error occurred while storing the subscription."
+msgstr "சந்தாவை சேமிக்கும் போது பிழை ஏற்பட்டது."
+
+#. TRANS: %1$s is the member name, %2$s the activity name.
+#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:416
+#, php-format
+msgid "Remove subscription for %1$s on %2$s"
+msgstr "%2$s இல் %1$s க்கான சந்தாவை அகற்று"
+
+#: ../lib/GaletteActivities/Entity/Activity.php:104
+msgid "Name is mandatory"
+msgstr ""
+
+#: ../lib/GaletteActivities/Entity/Activity.php:106
+msgid "Name is too long"
+msgstr ""
+
+#: ../lib/GaletteActivities/Entity/Activity.php:113
+msgid "Type is too long"
+msgstr "வகை மிக நீளமானது"
+
+#: ../lib/GaletteActivities/Entity/Activity.php:170
+msgid "Fail to add new activity."
+msgstr ""
+
+#: ../lib/GaletteActivities/Entity/Activity.php:179
+msgid "Activity added"
+msgstr ""
+
+#: ../lib/GaletteActivities/Entity/Activity.php:195
+msgid "Activity updated"
+msgstr ""
+
+#: ../lib/GaletteActivities/Entity/Activity.php:218
+msgid "Price must be a number."
+msgstr ""
+
+#: ../lib/GaletteActivities/Entity/Activity.php:325
+#: ../templates/default/activities.html.twig:41
+msgid "Name"
+msgstr "பெயர்"
+
+#: ../lib/GaletteActivities/Entity/Activity.php:329
+#: ../templates/default/activities.html.twig:41
+#: ../templates/default/activities.html.twig:72
+msgid "Type"
+msgstr "வகை"
+
+#: ../lib/GaletteActivities/Entity/Activity.php:333
+#: ../templates/default/activities.html.twig:41
+#: ../templates/default/activities.html.twig:73
+msgid "Price"
+msgstr ""
+
+#: ../lib/GaletteActivities/Entity/Activity.php:337
+#: ../templates/default/activities.html.twig:41
+#: ../templates/default/activities.html.twig:75
+msgid "Group"
+msgstr "குழு"
+
+#: ../lib/GaletteActivities/Entity/Activity.php:341
+#: ../lib/GaletteActivities/Entity/Subscription.php:549
+#: ../templates/default/activities.html.twig:41
+#: ../templates/default/activities.html.twig:74
+#: ../templates/default/subscription.html.twig:19
+msgid "Creation date"
+msgstr ""
+
+#: ../lib/GaletteActivities/Entity/Activity.php:345
+#: ../lib/GaletteActivities/Entity/Subscription.php:561
+#: ../templates/default/subscription.html.twig:61
+msgid "Comment"
+msgstr "கருத்து"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:118
+msgid "Activity is mandatory"
+msgstr "செயல்பாடு கட்டாயமாகும்"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:148
+msgid "Amount must be a number."
+msgstr ""
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:168
+msgid "Member is mandatory"
+msgstr ""
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:184
+msgid "Subscription date is mandatory"
+msgstr "சந்தா தேதி கட்டாயமாகும்"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:190
+msgid "End date is mandatory"
+msgstr "இறுதி தேதி கட்டாயமாகும்"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:199
+msgid "End date must not be before subscription date."
+msgstr ""
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:203
+msgid "Subscription already exists for this member and activity"
+msgstr "இந்த உறுப்பினர் மற்றும் செயல்பாட்டிற்கு சந்தா ஏற்கனவே உள்ளது"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:255
+msgid "Fail to add new subscription."
+msgstr "புதிய சந்தாவைச் சேர்க்கத் தவறியது."
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:264
+msgid "Subscription added"
+msgstr "சந்தா சேர்க்கப்பட்டது"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:280
+msgid "Subscription updated"
+msgstr "சந்தா புதுப்பிக்கப்பட்டது"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:533
+msgid "Member"
+msgstr "உறுப்பினர்"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:537
+msgid "Is paid"
+msgstr "செலுத்தப்படுகிறது"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:541
+#: ../templates/default/subscription.html.twig:74
+#: ../templates/default/subscriptions.html.twig:41
+#: ../templates/default/subscriptions.html.twig:207
+msgid "Amount"
+msgstr "தொகை"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:545
+msgid "Payment method"
+msgstr "கட்டண முறை"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:553
+#: ../templates/default/subscription.html.twig:26
+#: ../templates/default/subscriptions.html.twig:41
+#: ../templates/default/subscriptions.html.twig:205
+msgid "Subscription date"
+msgstr "சந்தா தேதி"
+
+#: ../lib/GaletteActivities/PluginGaletteActivities.php:56
+msgid "See activities and subscriptions"
+msgstr ""
+
+#: ../lib/GaletteActivities/PluginGaletteActivities.php:62
+msgid "Create and edit activities"
+msgstr ""
+
+#: ../lib/GaletteActivities/PluginGaletteActivities.php:68
+msgid "Remove activities"
+msgstr ""
+
+#: ../lib/GaletteActivities/PluginGaletteActivities.php:74
+msgid "Create and edit subscriptions"
+msgstr ""
+
+#: ../lib/GaletteActivities/PluginGaletteActivities.php:80
+msgid "Remove subscriptions"
+msgstr ""
+
+#: ../lib/GaletteActivities/PluginGaletteActivities.php:98
+#: ../lib/GaletteActivities/PluginGaletteActivities.php:102
 msgid "Activities"
 msgstr "செயல்பாடுகள்"
 
-#: ../lib/GaletteActivities/PluginGaletteActivities.php:62
+#: ../lib/GaletteActivities/PluginGaletteActivities.php:109
 msgid "Subscriptions"
 msgstr "சந்தாக்கள்"
 
 #. TRANS: %1$s is the member name
-#: ../lib/GaletteActivities/PluginGaletteActivities.php:102
+#: ../lib/GaletteActivities/PluginGaletteActivities.php:149
 #, php-format
 msgid "New subscription for %1$s"
-msgstr ""
-
-#: ../templates/default/subscriptions.html.twig:19
-#, php-format
-msgid "%1$s subscription"
-msgid_plural "%1$s subscriptions"
-msgstr[0] "%1$s சந்தா"
-msgstr[1] "%1$s சந்தாக்கள்"
-
-#: ../templates/default/subscriptions.html.twig:34
-msgid "New subscription"
-msgstr "புதிய சந்தா"
-
-#: ../templates/default/subscriptions.html.twig:39
-#: ../templates/default/subscriptions.html.twig:200
-#: ../templates/default/subscription.html.twig:33
-msgid "End date"
-msgstr "முடிவு தேதி"
-
-#: ../templates/default/subscriptions.html.twig:39
-#: ../templates/default/subscriptions.html.twig:146
-#: ../templates/default/subscriptions.html.twig:202
-#: ../templates/default/subscriptions.html.twig:203
-#: ../templates/default/subscriptions.html.twig:206
-#: ../templates/default/subscription.html.twig:92
-msgid "Paid"
-msgstr "பணம் செலுத்தப்பட்டது"
-
-#: ../templates/default/subscriptions.html.twig:78
-msgid "All activities"
-msgstr "அனைத்து நடவடிக்கைகளும்"
-
-#: ../templates/default/subscriptions.html.twig:89
-msgid "Search or pick a member"
-msgstr "ஒரு உறுப்பினரைத் தேடுங்கள் அல்லது தேர்வு செய்யுங்கள்"
-
-#: ../templates/default/subscriptions.html.twig:97
-msgid "All payment types"
-msgstr ""
-
-#: ../templates/default/subscriptions.html.twig:105
-msgid "Date type"
-msgstr "தேதி வகை"
-
-#: ../templates/default/subscriptions.html.twig:107
-msgid "Creation"
-msgstr "உருவாக்கம்"
-
-#: ../templates/default/subscriptions.html.twig:136
-msgid "Paid subscription:"
-msgstr "கட்டண சந்தா:"
-
-#: ../templates/default/subscriptions.html.twig:152
-#: ../templates/default/subscriptions.html.twig:203
-#: ../templates/default/subscriptions.html.twig:208
-msgid "Not paid"
-msgstr ""
-
-#: ../templates/default/subscriptions.html.twig:177
-#, php-format
-msgid "Found subscriptions total %1$s"
-msgstr "மொத்தம் %1$s சந்தாக்கள் கிடைத்தன"
-
-#: ../templates/default/subscriptions.html.twig:215
-msgid "Edit subscription"
-msgstr "சந்தாவைத் திருத்தவும்"
-
-#: ../templates/default/subscriptions.html.twig:229
-msgid "Remove from database"
-msgstr ""
-
-#: ../templates/default/subscriptions.html.twig:248
-msgid "No subscription has been found"
-msgstr "சந்தா எதுவும் கிடைக்கவில்லை"
-
-#: ../templates/default/subscription.html.twig:14
-msgid "Subscription information"
-msgstr "சந்தா செய்தி"
-
-#: ../templates/default/subscription.html.twig:38
-msgid "Select an activity"
-msgstr "ஒரு செயல்பாட்டைத் தேர்ந்தெடுக்கவும்"
-
-#: ../templates/default/subscription.html.twig:70
-msgid "Financial information"
-msgstr ""
-
-#: ../templates/default/activity.html.twig:14
-msgid "General information"
-msgstr ""
-
-#: ../templates/default/activity.html.twig:49
-msgid "Attach to group"
-msgstr "குழுவுடன் இணைக்கவும்"
-
-#: ../templates/default/activity.html.twig:49
-msgid "Subscribed members join this group, and are never removed from it."
 msgstr ""
 
 #: ../templates/default/activities.html.twig:19
@@ -351,23 +284,112 @@ msgid_plural "%1$s activities"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../templates/default/activities.html.twig:34
-msgid "New activity"
-msgstr ""
-
-#: ../templates/default/activities.html.twig:71
+#: ../templates/default/activities.html.twig:79
 #, php-format
 msgid "%1$s: edit information"
 msgstr ""
 
-#: ../templates/default/activities.html.twig:76
+#: ../templates/default/activities.html.twig:91
 #, php-format
 msgid "%1$s: remove from database"
 msgstr ""
 
-#: ../templates/default/activities.html.twig:98
+#: ../templates/default/activities.html.twig:110
 msgid "No activity has been found"
 msgstr ""
+
+#: ../templates/default/activity.html.twig:14
+msgid "General information"
+msgstr ""
+
+#: ../templates/default/activity.html.twig:46
+msgid "Attach to group"
+msgstr "குழுவுடன் இணைக்கவும்"
+
+#: ../templates/default/activity.html.twig:46
+msgid "Subscribed members join this group, and are never removed from it."
+msgstr ""
+
+#: ../templates/default/subscription.html.twig:14
+msgid "Subscription information"
+msgstr "சந்தா செய்தி"
+
+#: ../templates/default/subscription.html.twig:33
+#: ../templates/default/subscriptions.html.twig:41
+#: ../templates/default/subscriptions.html.twig:206
+msgid "End date"
+msgstr "முடிவு தேதி"
+
+#: ../templates/default/subscription.html.twig:38
+msgid "Select an activity"
+msgstr "ஒரு செயல்பாட்டைத் தேர்ந்தெடுக்கவும்"
+
+#: ../templates/default/subscription.html.twig:70
+msgid "Financial information"
+msgstr ""
+
+#: ../templates/default/subscription.html.twig:89
+#: ../templates/default/subscriptions.html.twig:41
+#: ../templates/default/subscriptions.html.twig:148
+#: ../templates/default/subscriptions.html.twig:208
+#: ../templates/default/subscriptions.html.twig:209
+#: ../templates/default/subscriptions.html.twig:212
+msgid "Paid"
+msgstr "பணம் செலுத்தப்பட்டது"
+
+#: ../templates/default/subscriptions.html.twig:19
+#, php-format
+msgid "%1$s subscription"
+msgid_plural "%1$s subscriptions"
+msgstr[0] "%1$s சந்தா"
+msgstr[1] "%1$s சந்தாக்கள்"
+
+#: ../templates/default/subscriptions.html.twig:80
+msgid "All activities"
+msgstr "அனைத்து நடவடிக்கைகளும்"
+
+#: ../templates/default/subscriptions.html.twig:91
+msgid "Search or pick a member"
+msgstr "ஒரு உறுப்பினரைத் தேடுங்கள் அல்லது தேர்வு செய்யுங்கள்"
+
+#: ../templates/default/subscriptions.html.twig:99
+msgid "All payment types"
+msgstr ""
+
+#: ../templates/default/subscriptions.html.twig:107
+msgid "Date type"
+msgstr "தேதி வகை"
+
+#: ../templates/default/subscriptions.html.twig:109
+msgid "Creation"
+msgstr "உருவாக்கம்"
+
+#: ../templates/default/subscriptions.html.twig:138
+msgid "Paid subscription:"
+msgstr "கட்டண சந்தா:"
+
+#: ../templates/default/subscriptions.html.twig:154
+#: ../templates/default/subscriptions.html.twig:209
+#: ../templates/default/subscriptions.html.twig:214
+msgid "Not paid"
+msgstr ""
+
+#: ../templates/default/subscriptions.html.twig:179
+#, php-format
+msgid "Found subscriptions total %1$s"
+msgstr "மொத்தம் %1$s சந்தாக்கள் கிடைத்தன"
+
+#: ../templates/default/subscriptions.html.twig:221
+msgid "Edit subscription"
+msgstr "சந்தாவைத் திருத்தவும்"
+
+#: ../templates/default/subscriptions.html.twig:235
+msgid "Remove from database"
+msgstr ""
+
+#: ../templates/default/subscriptions.html.twig:254
+msgid "No subscription has been found"
+msgstr "சந்தா எதுவும் கிடைக்கவில்லை"
 
 #~ msgid "Group to attach members that subscribes to activity."
 #~ msgstr "செயல்பாட்டிற்கு குழுசேரும் உறுப்பினர்களை இணைக்க குழு."
