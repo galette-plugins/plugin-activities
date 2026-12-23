@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: translations@galette.eu\n"
 "POT-Creation-Date: 2026-12-22 14:11+0100\n"
-"PO-Revision-Date: 2026-12-23 12:49+0000\n"
-"Last-Translator: Jože Felicijan "
-"<felicijan@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-24 04:12+0000\n"
+"Last-Translator: Jože Felicijan <felicijan@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Slovenian <https://hosted.weblate.org/projects/galette/"
 "plugins-activities/sl/>\n"
 "Language: sl\n"
@@ -248,23 +248,23 @@ msgstr "Datum naročnine"
 
 #: ../lib/GaletteActivities/PluginGaletteActivities.php:56
 msgid "See activities and subscriptions"
-msgstr ""
+msgstr "Ogled dejavnosti in naročnin"
 
 #: ../lib/GaletteActivities/PluginGaletteActivities.php:62
 msgid "Create and edit activities"
-msgstr ""
+msgstr "Ustvarjanje in urejanje dejavnosti"
 
 #: ../lib/GaletteActivities/PluginGaletteActivities.php:68
 msgid "Remove activities"
-msgstr ""
+msgstr "Odstranjevanje dejavnosti"
 
 #: ../lib/GaletteActivities/PluginGaletteActivities.php:74
 msgid "Create and edit subscriptions"
-msgstr ""
+msgstr "Ustvarjanje in urejanje naročnin"
 
 #: ../lib/GaletteActivities/PluginGaletteActivities.php:80
 msgid "Remove subscriptions"
-msgstr ""
+msgstr "Odstranjevanje naročnin"
 
 #: ../lib/GaletteActivities/PluginGaletteActivities.php:98
 #: ../lib/GaletteActivities/PluginGaletteActivities.php:102
