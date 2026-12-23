@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: translations@galette.eu\n"
-"POT-Creation-Date: 2026-09-30 08:32+0200\n"
+"POT-Creation-Date: 2026-12-22 14:11+0100\n"
 "PO-Revision-Date: 2026-09-03 10:59+0000\n"
 "Last-Translator: Deleted User <user603849745775@proton.me>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/galette/"
@@ -18,213 +18,50 @@ msgstr ""
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Weblate 2026.9\n"
 
-#: ../lib/GaletteActivities/Entity/Subscription.php:112
-msgid "Activity is mandatory"
-msgstr "Діяльність обов'язкова"
-
 #. TRANS: %1$s is the activity ID
-#: ../lib/GaletteActivities/Entity/Subscription.php:119
-#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:57
+#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:75
+#: ../lib/GaletteActivities/Entity/Subscription.php:125
 #, php-format
 msgid "No activity #%1$s."
 msgstr ""
 
-#: ../lib/GaletteActivities/Entity/Subscription.php:141
-msgid "Amount must be a number."
-msgstr ""
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:161
-msgid "Member is mandatory"
-msgstr "Член є обов'язковим"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:177
-msgid "Subscription date is mandatory"
-msgstr "Дата підписки обов'язкова"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:183
-msgid "End date is mandatory"
-msgstr "Дата завершення обов’язкова"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:192
-msgid "End date must not be before subscription date."
-msgstr ""
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:196
-msgid "Subscription already exists for this member and activity"
-msgstr "Для цього учасника та активності вже існує підписка"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:248
-msgid "Fail to add new subscription."
-msgstr "Не вдалося додати нову підписку."
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:257
-msgid "Subscription added"
-msgstr "Підписка додана"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:273
-msgid "Subscription updated"
-msgstr "Підписку оновлено"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:507
-#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:142
-#: ../templates/default/subscriptions.html.twig:39
-#: ../templates/default/subscriptions.html.twig:76
-#: ../templates/default/subscription.html.twig:46
-msgid "Activity"
-msgstr "Діяльність"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:511
-msgid "Member"
-msgstr "Члени"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:515
-msgid "Is paid"
-msgstr "Оплачується"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:519
-#: ../templates/default/subscriptions.html.twig:39
-#: ../templates/default/subscriptions.html.twig:201
-#: ../templates/default/subscription.html.twig:75
-msgid "Amount"
-msgstr "Сума"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:523
-msgid "Payment method"
-msgstr "Спосіб оплати"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:527
-#: ../lib/GaletteActivities/Entity/Activity.php:316
-#: ../templates/default/subscription.html.twig:19
-#: ../templates/default/activities.html.twig:39
-#: ../templates/default/activities.html.twig:68
-msgid "Creation date"
-msgstr "Дата створення"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:531
-#: ../templates/default/subscriptions.html.twig:39
-#: ../templates/default/subscriptions.html.twig:199
-#: ../templates/default/subscription.html.twig:26
-msgid "Subscription date"
-msgstr "Дата підписки"
-
-#: ../lib/GaletteActivities/Entity/Subscription.php:539
-#: ../lib/GaletteActivities/Entity/Activity.php:320
-#: ../templates/default/subscription.html.twig:61
-msgid "Comment"
-msgstr "Коментар"
-
-#: ../lib/GaletteActivities/Entity/Activity.php:97
-msgid "Name is mandatory"
-msgstr "Назва є обов’язковою"
-
-#: ../lib/GaletteActivities/Entity/Activity.php:99
-msgid "Name is too long"
-msgstr ""
-
-#: ../lib/GaletteActivities/Entity/Activity.php:106
-msgid "Type is too long"
-msgstr "Тип задовгий"
-
-#: ../lib/GaletteActivities/Entity/Activity.php:121
-msgid "Price must be a number."
-msgstr ""
-
-#: ../lib/GaletteActivities/Entity/Activity.php:171
-msgid "Fail to add new activity."
-msgstr "Не вдалося додати нову діяльність."
-
-#: ../lib/GaletteActivities/Entity/Activity.php:180
-msgid "Activity added"
-msgstr "Діяльність додано"
-
-#: ../lib/GaletteActivities/Entity/Activity.php:196
-msgid "Activity updated"
-msgstr "Діяльність оновлено"
-
-#: ../lib/GaletteActivities/Entity/Activity.php:300
-#: ../templates/default/activities.html.twig:39
-msgid "Name"
-msgstr "Ім'я"
-
-#: ../lib/GaletteActivities/Entity/Activity.php:304
-#: ../templates/default/activities.html.twig:39
-#: ../templates/default/activities.html.twig:66
-msgid "Type"
-msgstr "Типи"
-
-#: ../lib/GaletteActivities/Entity/Activity.php:308
-#: ../templates/default/activities.html.twig:39
-#: ../templates/default/activities.html.twig:67
-msgid "Price"
-msgstr "Ціна"
-
-#: ../lib/GaletteActivities/Entity/Activity.php:312
-#: ../templates/default/activities.html.twig:39
-#: ../templates/default/activities.html.twig:69
-msgid "Group"
-msgstr ""
-
-#. TRANS: %1$s is the subscription ID
-#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:60
-#, php-format
-msgid "No subscription #%1$s."
-msgstr ""
-
-#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:131
-msgid "Subscriptions management"
-msgstr "Управління підписками"
-
-#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:210
-#: ../templates/default/subscriptions.html.twig:109
-msgid "Subscription"
-msgstr "Підписки"
-
-#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:289
-msgid "Do not forget to store the subscription"
-msgstr "Не забудьте зберегти підписку"
-
-#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:298
-msgid "New subscription has been successfully added."
-msgstr "Нову підписку успішно додано."
-
-#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:299
-msgid "Subscription has been modified."
-msgstr "Підписку змінено."
-
-#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:300
-msgid "An error occurred while storing the subscription."
-msgstr "Під час збереження підписки сталася помилка."
-
-#. TRANS: %1$s is the member name, %2$s the activity name.
-#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:383
-#, php-format
-msgid "Remove subscription for %1$s on %2$s"
-msgstr "Скасувати підписку %1$s на %2$s"
-
-#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:104
+#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:135
 msgid "Activities management"
 msgstr "Управління діяльностями"
 
-#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:191
+#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:178
+#: ../lib/GaletteActivities/Entity/Subscription.php:529
+#: ../templates/default/subscription.html.twig:46
+#: ../templates/default/subscriptions.html.twig:41
+#: ../templates/default/subscriptions.html.twig:78
+msgid "Activity"
+msgstr "Діяльність"
+
+#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:179
+#: ../templates/default/activities.html.twig:35
+msgid "New activity"
+msgstr "Нова діяльність"
+
+#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:227
 msgid "New activity has been successfully added."
 msgstr "Нову діяльність успішно додано."
 
-#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:192
+#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:228
 msgid "Activity has been modified."
 msgstr "Діяльність змінено."
 
-#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:193
+#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:229
 msgid "An error occurred while storing the activity."
 msgstr "Під час зберігання діяльності сталася помилка."
 
 #. TRANS %1$s is activity name
-#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:258
+#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:294
 #, php-format
 msgid "Remove activity %1$s"
 msgstr "Вилучити діяльність %1$s"
 
 #. TRANS: %1$s is the number of subscriptions
-#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:281
+#: ../lib/GaletteActivities/Controllers/Crud/ActivitiesController.php:317
 #, php-format
 msgid "%1$s subscription to this activity will be removed as well."
 msgid_plural "%1$s subscriptions to this activity will be removed as well."
@@ -232,118 +69,213 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: ../lib/GaletteActivities/PluginGaletteActivities.php:51
-#: ../lib/GaletteActivities/PluginGaletteActivities.php:55
+#. TRANS: %1$s is the subscription ID
+#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:78
+#, php-format
+msgid "No subscription #%1$s."
+msgstr ""
+
+#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:158
+msgid "Subscriptions management"
+msgstr "Управління підписками"
+
+#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:242
+#: ../templates/default/subscriptions.html.twig:111
+msgid "Subscription"
+msgstr "Підписки"
+
+#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:243
+#: ../templates/default/subscriptions.html.twig:35
+msgid "New subscription"
+msgstr "Нова підписка"
+
+#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:322
+msgid "Do not forget to store the subscription"
+msgstr "Не забудьте зберегти підписку"
+
+#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:331
+msgid "New subscription has been successfully added."
+msgstr "Нову підписку успішно додано."
+
+#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:332
+msgid "Subscription has been modified."
+msgstr "Підписку змінено."
+
+#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:333
+msgid "An error occurred while storing the subscription."
+msgstr "Під час збереження підписки сталася помилка."
+
+#. TRANS: %1$s is the member name, %2$s the activity name.
+#: ../lib/GaletteActivities/Controllers/Crud/SubscriptionsController.php:416
+#, php-format
+msgid "Remove subscription for %1$s on %2$s"
+msgstr "Скасувати підписку %1$s на %2$s"
+
+#: ../lib/GaletteActivities/Entity/Activity.php:104
+msgid "Name is mandatory"
+msgstr "Назва є обов’язковою"
+
+#: ../lib/GaletteActivities/Entity/Activity.php:106
+msgid "Name is too long"
+msgstr ""
+
+#: ../lib/GaletteActivities/Entity/Activity.php:113
+msgid "Type is too long"
+msgstr "Тип задовгий"
+
+#: ../lib/GaletteActivities/Entity/Activity.php:170
+msgid "Fail to add new activity."
+msgstr "Не вдалося додати нову діяльність."
+
+#: ../lib/GaletteActivities/Entity/Activity.php:179
+msgid "Activity added"
+msgstr "Діяльність додано"
+
+#: ../lib/GaletteActivities/Entity/Activity.php:195
+msgid "Activity updated"
+msgstr "Діяльність оновлено"
+
+#: ../lib/GaletteActivities/Entity/Activity.php:218
+msgid "Price must be a number."
+msgstr ""
+
+#: ../lib/GaletteActivities/Entity/Activity.php:325
+#: ../templates/default/activities.html.twig:41
+msgid "Name"
+msgstr "Ім'я"
+
+#: ../lib/GaletteActivities/Entity/Activity.php:329
+#: ../templates/default/activities.html.twig:41
+#: ../templates/default/activities.html.twig:72
+msgid "Type"
+msgstr "Типи"
+
+#: ../lib/GaletteActivities/Entity/Activity.php:333
+#: ../templates/default/activities.html.twig:41
+#: ../templates/default/activities.html.twig:73
+msgid "Price"
+msgstr "Ціна"
+
+#: ../lib/GaletteActivities/Entity/Activity.php:337
+#: ../templates/default/activities.html.twig:41
+#: ../templates/default/activities.html.twig:75
+msgid "Group"
+msgstr ""
+
+#: ../lib/GaletteActivities/Entity/Activity.php:341
+#: ../lib/GaletteActivities/Entity/Subscription.php:549
+#: ../templates/default/activities.html.twig:41
+#: ../templates/default/activities.html.twig:74
+#: ../templates/default/subscription.html.twig:19
+msgid "Creation date"
+msgstr "Дата створення"
+
+#: ../lib/GaletteActivities/Entity/Activity.php:345
+#: ../lib/GaletteActivities/Entity/Subscription.php:561
+#: ../templates/default/subscription.html.twig:61
+msgid "Comment"
+msgstr "Коментар"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:118
+msgid "Activity is mandatory"
+msgstr "Діяльність обов'язкова"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:148
+msgid "Amount must be a number."
+msgstr ""
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:168
+msgid "Member is mandatory"
+msgstr "Член є обов'язковим"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:184
+msgid "Subscription date is mandatory"
+msgstr "Дата підписки обов'язкова"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:190
+msgid "End date is mandatory"
+msgstr "Дата завершення обов’язкова"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:199
+msgid "End date must not be before subscription date."
+msgstr ""
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:203
+msgid "Subscription already exists for this member and activity"
+msgstr "Для цього учасника та активності вже існує підписка"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:255
+msgid "Fail to add new subscription."
+msgstr "Не вдалося додати нову підписку."
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:264
+msgid "Subscription added"
+msgstr "Підписка додана"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:280
+msgid "Subscription updated"
+msgstr "Підписку оновлено"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:533
+msgid "Member"
+msgstr "Члени"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:537
+msgid "Is paid"
+msgstr "Оплачується"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:541
+#: ../templates/default/subscription.html.twig:74
+#: ../templates/default/subscriptions.html.twig:41
+#: ../templates/default/subscriptions.html.twig:207
+msgid "Amount"
+msgstr "Сума"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:545
+msgid "Payment method"
+msgstr "Спосіб оплати"
+
+#: ../lib/GaletteActivities/Entity/Subscription.php:553
+#: ../templates/default/subscription.html.twig:26
+#: ../templates/default/subscriptions.html.twig:41
+#: ../templates/default/subscriptions.html.twig:205
+msgid "Subscription date"
+msgstr "Дата підписки"
+
+#: ../lib/GaletteActivities/PluginGaletteActivities.php:56
+msgid "See activities and subscriptions"
+msgstr ""
+
+#: ../lib/GaletteActivities/PluginGaletteActivities.php:62
+msgid "Create and edit activities"
+msgstr ""
+
+#: ../lib/GaletteActivities/PluginGaletteActivities.php:68
+msgid "Remove activities"
+msgstr ""
+
+#: ../lib/GaletteActivities/PluginGaletteActivities.php:74
+msgid "Create and edit subscriptions"
+msgstr ""
+
+#: ../lib/GaletteActivities/PluginGaletteActivities.php:80
+msgid "Remove subscriptions"
+msgstr ""
+
+#: ../lib/GaletteActivities/PluginGaletteActivities.php:98
+#: ../lib/GaletteActivities/PluginGaletteActivities.php:102
 msgid "Activities"
 msgstr "Діяльності"
 
-#: ../lib/GaletteActivities/PluginGaletteActivities.php:62
+#: ../lib/GaletteActivities/PluginGaletteActivities.php:109
 msgid "Subscriptions"
 msgstr "підписки"
 
 #. TRANS: %1$s is the member name
-#: ../lib/GaletteActivities/PluginGaletteActivities.php:102
+#: ../lib/GaletteActivities/PluginGaletteActivities.php:149
 #, php-format
 msgid "New subscription for %1$s"
 msgstr "Нова підписка на %1$s"
-
-#: ../templates/default/subscriptions.html.twig:19
-#, php-format
-msgid "%1$s subscription"
-msgid_plural "%1$s subscriptions"
-msgstr[0] "%1$s підписка"
-msgstr[1] "%1$s підписок"
-msgstr[2] "%1$s підписок"
-
-#: ../templates/default/subscriptions.html.twig:34
-msgid "New subscription"
-msgstr "Нова підписка"
-
-#: ../templates/default/subscriptions.html.twig:39
-#: ../templates/default/subscriptions.html.twig:200
-#: ../templates/default/subscription.html.twig:33
-msgid "End date"
-msgstr "Дата завершення"
-
-#: ../templates/default/subscriptions.html.twig:39
-#: ../templates/default/subscriptions.html.twig:146
-#: ../templates/default/subscriptions.html.twig:202
-#: ../templates/default/subscriptions.html.twig:203
-#: ../templates/default/subscriptions.html.twig:206
-#: ../templates/default/subscription.html.twig:92
-msgid "Paid"
-msgstr "Платний"
-
-#: ../templates/default/subscriptions.html.twig:78
-msgid "All activities"
-msgstr "Всі заходи"
-
-#: ../templates/default/subscriptions.html.twig:89
-msgid "Search or pick a member"
-msgstr "Знайдіть або виберіть учасника"
-
-#: ../templates/default/subscriptions.html.twig:97
-msgid "All payment types"
-msgstr "Усі типи платежів"
-
-#: ../templates/default/subscriptions.html.twig:105
-msgid "Date type"
-msgstr "Тип дати"
-
-#: ../templates/default/subscriptions.html.twig:107
-msgid "Creation"
-msgstr "Створення"
-
-#: ../templates/default/subscriptions.html.twig:136
-msgid "Paid subscription:"
-msgstr "Платна підписка:"
-
-#: ../templates/default/subscriptions.html.twig:152
-#: ../templates/default/subscriptions.html.twig:203
-#: ../templates/default/subscriptions.html.twig:208
-msgid "Not paid"
-msgstr "Не оплачено"
-
-#: ../templates/default/subscriptions.html.twig:177
-#, php-format
-msgid "Found subscriptions total %1$s"
-msgstr "Загальна кількість знайдених підписок %1$s"
-
-#: ../templates/default/subscriptions.html.twig:215
-msgid "Edit subscription"
-msgstr "Редагувати підписку"
-
-#: ../templates/default/subscriptions.html.twig:229
-msgid "Remove from database"
-msgstr "Вилучити з бази даних"
-
-#: ../templates/default/subscriptions.html.twig:248
-msgid "No subscription has been found"
-msgstr "Підписка не знайдена"
-
-#: ../templates/default/subscription.html.twig:14
-msgid "Subscription information"
-msgstr "Інформація про підписку"
-
-#: ../templates/default/subscription.html.twig:38
-msgid "Select an activity"
-msgstr "Виберіть дії"
-
-#: ../templates/default/subscription.html.twig:70
-msgid "Financial information"
-msgstr "Фінансові відомості"
-
-#: ../templates/default/activity.html.twig:14
-msgid "General information"
-msgstr "Загальні відомості"
-
-#: ../templates/default/activity.html.twig:49
-msgid "Attach to group"
-msgstr "Приєднатися до групи"
-
-#: ../templates/default/activity.html.twig:49
-msgid "Subscribed members join this group, and are never removed from it."
-msgstr ""
 
 #: ../templates/default/activities.html.twig:19
 #, php-format
@@ -353,23 +285,113 @@ msgstr[0] "%1$s діяльність"
 msgstr[1] "%1$s діяльности"
 msgstr[2] "%1$s діяльностей"
 
-#: ../templates/default/activities.html.twig:34
-msgid "New activity"
-msgstr "Нова діяльність"
-
-#: ../templates/default/activities.html.twig:71
+#: ../templates/default/activities.html.twig:79
 #, php-format
 msgid "%1$s: edit information"
 msgstr "%1$s: редагування відомостей"
 
-#: ../templates/default/activities.html.twig:76
+#: ../templates/default/activities.html.twig:91
 #, php-format
 msgid "%1$s: remove from database"
 msgstr "%1$s: вилучення з бази даних"
 
-#: ../templates/default/activities.html.twig:98
+#: ../templates/default/activities.html.twig:110
 msgid "No activity has been found"
 msgstr "Жодної діяльності не знайдено"
+
+#: ../templates/default/activity.html.twig:14
+msgid "General information"
+msgstr "Загальні відомості"
+
+#: ../templates/default/activity.html.twig:46
+msgid "Attach to group"
+msgstr "Приєднатися до групи"
+
+#: ../templates/default/activity.html.twig:46
+msgid "Subscribed members join this group, and are never removed from it."
+msgstr ""
+
+#: ../templates/default/subscription.html.twig:14
+msgid "Subscription information"
+msgstr "Інформація про підписку"
+
+#: ../templates/default/subscription.html.twig:33
+#: ../templates/default/subscriptions.html.twig:41
+#: ../templates/default/subscriptions.html.twig:206
+msgid "End date"
+msgstr "Дата завершення"
+
+#: ../templates/default/subscription.html.twig:38
+msgid "Select an activity"
+msgstr "Виберіть дії"
+
+#: ../templates/default/subscription.html.twig:70
+msgid "Financial information"
+msgstr "Фінансові відомості"
+
+#: ../templates/default/subscription.html.twig:89
+#: ../templates/default/subscriptions.html.twig:41
+#: ../templates/default/subscriptions.html.twig:148
+#: ../templates/default/subscriptions.html.twig:208
+#: ../templates/default/subscriptions.html.twig:209
+#: ../templates/default/subscriptions.html.twig:212
+msgid "Paid"
+msgstr "Платний"
+
+#: ../templates/default/subscriptions.html.twig:19
+#, php-format
+msgid "%1$s subscription"
+msgid_plural "%1$s subscriptions"
+msgstr[0] "%1$s підписка"
+msgstr[1] "%1$s підписок"
+msgstr[2] "%1$s підписок"
+
+#: ../templates/default/subscriptions.html.twig:80
+msgid "All activities"
+msgstr "Всі заходи"
+
+#: ../templates/default/subscriptions.html.twig:91
+msgid "Search or pick a member"
+msgstr "Знайдіть або виберіть учасника"
+
+#: ../templates/default/subscriptions.html.twig:99
+msgid "All payment types"
+msgstr "Усі типи платежів"
+
+#: ../templates/default/subscriptions.html.twig:107
+msgid "Date type"
+msgstr "Тип дати"
+
+#: ../templates/default/subscriptions.html.twig:109
+msgid "Creation"
+msgstr "Створення"
+
+#: ../templates/default/subscriptions.html.twig:138
+msgid "Paid subscription:"
+msgstr "Платна підписка:"
+
+#: ../templates/default/subscriptions.html.twig:154
+#: ../templates/default/subscriptions.html.twig:209
+#: ../templates/default/subscriptions.html.twig:214
+msgid "Not paid"
+msgstr "Не оплачено"
+
+#: ../templates/default/subscriptions.html.twig:179
+#, php-format
+msgid "Found subscriptions total %1$s"
+msgstr "Загальна кількість знайдених підписок %1$s"
+
+#: ../templates/default/subscriptions.html.twig:221
+msgid "Edit subscription"
+msgstr "Редагувати підписку"
+
+#: ../templates/default/subscriptions.html.twig:235
+msgid "Remove from database"
+msgstr "Вилучити з бази даних"
+
+#: ../templates/default/subscriptions.html.twig:254
+msgid "No subscription has been found"
+msgstr "Підписка не знайдена"
 
 #~ msgid "Group to attach members that subscribes to activity."
 #~ msgstr "Група для приєднання учасників, які підписалися на діяльність."
