@@ -19,11 +19,9 @@ use Galette\Core\Plugins\MemberActionProviderInterface;
 use Galette\Core\Plugins\MenuProviderInterface;
 use Galette\Core\Plugins\PermissionsProviderInterface;
 use Galette\Entity\Adherent;
-use Galette\Entity\Group;
 use Galette\Core\GalettePlugin;
 use GaletteActivities\Entity\Activity;
 use GaletteActivities\Entity\Subscription;
-use Laminas\Db\Metadata\Object\ConstraintObject;
 use Laminas\Db\Metadata\Source\Factory;
 
 /**
@@ -193,22 +191,36 @@ class PluginGaletteActivities extends GalettePlugin implements MenuProviderInter
     /**
      * Database version of tables created before plugins versions tracking
      *
-     * Before 1.1, the group foreign key was not updated in cascade on MySQL,
-     * and subscriptions columns accepted NULL on PostgreSQL.
+     * Before 1.1, foreign keys were not named on MySQL, and subscriptions columns
+     * accepted NULL on PostgreSQL.
      */
     public function getLegacyDbVersion(): ?float
     {
-        $metadata = Factory::createSourceFromAdapter($this->zdb->db);
-        /** @var ConstraintObject $constraint */
-        foreach ($metadata->getConstraints(PREFIX_DB . ACTIVITIES_PREFIX . Activity::TABLE) as $constraint) {
-            if ($constraint->isForeignKey() && $constraint->getColumns() === [Group::PK]) {
-                if ($constraint->getUpdateRule() !== 'CASCADE') {
-                    return 1.0;
-                }
-            }
+        if (!$this->zdb->isPostgres()) {
+            return self::hasNamedForeignKeys($this->zdb) ? null : 1.0;
         }
 
+        $metadata = Factory::createSourceFromAdapter($this->zdb->db);
         $column = $metadata->getColumn(Activity::PK, PREFIX_DB . ACTIVITIES_PREFIX . Subscription::TABLE);
         return $column->isNullable() ? 1.0 : null;
+    }
+
+    /**
+     * Do MySQL foreign keys have the names given since 1.1?
+     *
+     * Laminas metadata are not used: MariaDB 12 names keys "1", "2"... in every
+     * table, and they mix up the ones of all tables.
+     *
+     * @param Db $zdb Database instance
+     */
+    private static function hasNamedForeignKeys(Db $zdb): bool
+    {
+        $table = PREFIX_DB . ACTIVITIES_PREFIX . Activity::TABLE;
+        $keys = $zdb->queryRows(
+            'SELECT CONSTRAINT_NAME FROM information_schema.TABLE_CONSTRAINTS'
+            . " WHERE TABLE_SCHEMA = DATABASE() AND CONSTRAINT_TYPE = 'FOREIGN KEY'"
+            . " AND TABLE_NAME = '$table' AND CONSTRAINT_NAME = '{$table}_id_group_fkey'"
+        );
+        return $keys->count() > 0;
     }
 }
