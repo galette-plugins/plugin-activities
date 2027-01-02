@@ -15,6 +15,9 @@ use Galette\Entity\Group;
 use GaletteActivities\Entity\Activity;
 use GaletteActivities\Entity\Subscription;
 
+use function Safe\preg_match_all;
+use function Safe\strtotime;
+
 /**
  * Activities, subscriptions and groups for plugin tests
  *
